@@ -20,7 +20,7 @@ export default function Footer() {
         minute: '2-digit',
         second: '2-digit',
       });
-      setClock(`${ist} // SUB-666`);
+      setClock(`${ist} // SECTOR 666`);
     };
     tick();
     const id = setInterval(tick, 1000);
@@ -54,32 +54,30 @@ export default function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="relative bg-[#09090B] border-t border-[var(--hairline-border)] pt-16 pb-10 overflow-hidden"
+      className="relative bg-[#0A0A0C] border-t border-[var(--hairline-border)] pt-16 pb-10 overflow-hidden"
     >
       <div className="lgh-container">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-[var(--hairline-border)]">
-          {/* Headquarters Block */}
           <div className="md:col-span-5 space-y-4">
             <div className="font-mono-tech text-[11px] tracking-[0.24em] text-[#FF4522] uppercase">
-              OFFICIAL HEADQUARTERS // TERMINAL 01
+              UNDERWORLD DISPATCH HUB
             </div>
             <p className="font-anybody font-bold text-xl sm:text-2xl text-[#EDEAE2] leading-snug">
               Saitan Gali, Khatra Mahal, Samsan Ke Saamne — Sector 666
             </p>
-            <p className="font-mono-tech text-xs text-[#EDEAE2]/60 uppercase">
-              Zero-Altitude Subterranean Terminal // Strictly Departed-Only Settlement
+            <p className="font-mono-tech text-xs text-[#EDEAE2]/65 uppercase">
+              Swarg / Jannat / Heaven (+₹1,00,000 Paid) · Nark / Jahannam / Hell (-₹1,00,000 Arrival Payout)
             </p>
           </div>
 
-          {/* Dispatch Navigation */}
           <div className="md:col-span-3 space-y-3">
-            <div className="font-mono-tech text-[11px] tracking-[0.24em] text-[#E5A93C] uppercase">
-              TRANSIT DIRECTORY
+            <div className="font-mono-tech text-[11px] tracking-[0.24em] text-[#D4A853] uppercase">
+              AGENCY DIRECTORY
             </div>
             <ul className="space-y-2.5 font-mono-tech text-xs uppercase tracking-wider">
               <li>
                 <Link to="/" className="text-[#EDEAE2]/80 hover:text-[#C8FF2E] transition-colors">
-                  → 01 / Home Terminal
+                  → 01 / Dual Split Terminal
                 </Link>
               </li>
               <li>
@@ -87,7 +85,7 @@ export default function Footer() {
                   to="/realms"
                   className="text-[#EDEAE2]/80 hover:text-[#C8FF2E] transition-colors"
                 >
-                  → 02 / Khatra Mahal Zones
+                  → 02 / 3 Faiths &amp; Stops Map
                 </Link>
               </li>
               <li>
@@ -95,7 +93,7 @@ export default function Footer() {
                   to="/book"
                   className="text-[#EDEAE2]/80 hover:text-[#C8FF2E] transition-colors"
                 >
-                  → 03 / -₹1,00,000 Pass Desk
+                  → 03 / Boarding Pass Desk
                 </Link>
               </li>
               <li>
@@ -103,29 +101,27 @@ export default function Footer() {
                   to="/404"
                   className="text-[#EDEAE2]/50 hover:text-[#FF4522] transition-colors"
                 >
-                  → 666 / Wrong Grave Test
+                  → 666 / Wrong Grave Error
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Live Underworld Telemetry */}
           <div className="md:col-span-4 space-y-3">
             <div className="font-mono-tech text-[11px] tracking-[0.24em] text-[#C8FF2E] uppercase">
-              LOCAL UNDERWORLD TIME
+              DISPATCH CLOCK
             </div>
             <div className="font-mono-tech text-2xl sm:text-3xl text-[#EDEAE2] tabular-nums">
-              {clock || '00:00:00 // SUB-666'}
+              {clock || '00:00:00 // SECTOR 666'}
             </div>
             <div className="font-mono-tech text-[11px] text-[#EDEAE2]/65 leading-relaxed">
-              FARE LOCKED: <span className="text-[#C8FF2E]">-₹1,00,000</span>
+              ROUTE A: <span className="text-[#D4A853]">+₹1,00,000 ROYAL TOUR</span>
               <br />
-              NOMINEE ELIGIBILITY: <span className="text-[#FF4522]">ZERO RELATIVES PERMITTED</span>
+              ROUTE B: <span className="text-[#C8FF2E]">-₹1,00,000 SOUL-ONLY VAULT</span>
             </div>
           </div>
         </div>
 
-        {/* Giant Variable-Width Stretching Wordmark */}
         <div className="py-10 sm:py-14 overflow-hidden select-none">
           <div
             ref={wordmarkRef}
@@ -139,15 +135,13 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Satirical Comedy Disclaimer */}
         <div className="pt-6 border-t border-[var(--hairline-border)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-mono-tech text-[11px] text-[#EDEAE2]/55">
           <p className="max-w-3xl leading-relaxed">
-            SATIRICAL DISCLAIMER: LETS GO HELL is a 100% fictional creative comedy, dark-humor design,
-            and interactive web portfolio experience built purely for entertainment. No real-world travel
-            bookings, financial payouts, or subterranean escalators at Saitan Gali actually exist.
+            SATIRICAL DISCLAIMER: LETS GO HELL is a 100% fictional comedy and design project built purely
+            for fun. No real afterlife pre-bookings, payments (+₹1,00,000), or arrival cashbacks (-₹1,00,000) exist.
           </p>
-          <span className="shrink-0 text-[#E5A93C] uppercase tracking-widest">
-            © 2026 // SECTOR 666 ARCHIVE
+          <span className="shrink-0 text-[#D4A853] uppercase tracking-widest">
+            © 2026 // 35MM SATIRE ARCHIVE
           </span>
         </div>
       </div>

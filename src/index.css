@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --void-black: #09090B;
+  --void-black: #0A0A0C;
   --charcoal-surface: #131316;
+  --paradise-alabaster: #F4EFE6;
+  --paradise-gold: #D4A853;
   --bone-paper: #EDEAE2;
   --ink-dark: #111111;
   --inferno-ember: #FF4522;
@@ -11,11 +13,10 @@
   --hairline-border: rgba(237, 234, 226, 0.14);
 
   /* Live Dusk-to-Midnight Dynamic Ambience Tokens */
-  --bg: #09090B;
+  --bg: #0A0A0C;
   --surface: #131316;
   --accent: #FF4522;
   --glow: rgba(255, 69, 34, 0.28);
-  --ambience-tint: rgba(21, 31, 66, 0.35);
 
   --gutter: 16px;
 }
@@ -39,7 +40,7 @@ body,
   width: 100%;
   background-color: var(--bg);
   color: var(--bone-paper);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /* Custom Cursor hides default pointer only on fine pointer desktop */
@@ -54,26 +55,35 @@ body,
   }
 }
 
+/* Always include Noto Sans & Plus Jakarta Sans fallback so ₹ (U+20B9) renders crisply without missing-glyph boxes */
 .font-anybody {
-  font-family: 'Anybody', sans-serif;
+  font-family: 'Anybody', 'Noto Sans', 'Plus Jakarta Sans', sans-serif;
 }
 
 .font-crisis {
-  font-family: 'Climate Crisis', cursive, sans-serif;
+  font-family: 'Climate Crisis', 'Noto Sans', 'Plus Jakarta Sans', sans-serif;
 }
 
 .font-mono-tech {
-  font-family: 'Space Mono', monospace;
+  font-family: 'Space Mono', 'Noto Sans', 'Plus Jakarta Sans', monospace;
 }
 
 .font-editorial {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans', sans-serif;
 }
 
-/* Controlled Disorder Film Grain & Photocopy Scanlines */
+/* 35mm Leica / Kodak Portra 800 & Cinestill 800T Photographic Film Treatments */
 .film-grain {
-  background-image: radial-gradient(rgba(237, 234, 226, 0.08) 1px, transparent 0);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(237, 234, 226, 0.085) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.film-portra {
+  filter: contrast(1.03) saturate(1.06) sepia(0.08);
+}
+
+.film-cinestill {
+  filter: contrast(1.08) saturate(1.08);
 }
 
 .scanlines {
@@ -92,7 +102,7 @@ body,
   color: transparent;
 }
 
-/* Hide scrollbars inside touch carousels while preserving accessibility */
+/* Hide scrollbars inside touch carousels */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -101,7 +111,6 @@ body,
   scrollbar-width: none;
 }
 
-/* Crisp brutalist container */
 .lgh-container {
   width: 100%;
   max-width: 1440px;

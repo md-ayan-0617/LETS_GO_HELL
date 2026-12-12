@@ -134,10 +134,10 @@ export default function SinRoulette() {
       ctx.rotate(start + arc / 2);
       ctx.textAlign = 'right';
       ctx.fillStyle = '#EDEAE2';
-      ctx.font = `700 ${Math.round(size * 0.031)}px "Space Mono", monospace`;
+      ctx.font = `700 ${Math.round(size * 0.031)}px "Space Mono", "Noto Sans", sans-serif`;
       ctx.fillText(slice.shortLabel, radius - 26, 6);
       ctx.fillStyle = slice.accent;
-      ctx.font = `700 ${Math.round(size * 0.021)}px "Space Mono", monospace`;
+      ctx.font = `700 ${Math.round(size * 0.021)}px "Space Mono", "Noto Sans", sans-serif`;
       ctx.fillText(slice.code, radius - 26, -14);
       ctx.restore();
     });
@@ -154,7 +154,7 @@ export default function SinRoulette() {
     ctx.fillStyle = '#E5A93C';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = `700 ${Math.round(size * 0.026)}px "Space Mono", monospace`;
+    ctx.font = `700 ${Math.round(size * 0.026)}px "Space Mono", "Noto Sans", sans-serif`;
     ctx.fillText('666', cx, cy);
     ctx.restore();
   }, []);
@@ -268,7 +268,7 @@ export default function SinRoulette() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <div className="font-mono-tech text-xs tracking-[0.25em] text-[#FF4522] uppercase">
-              CHAPTER 03 // FATE ROULETTE ENGINE
+              SIN ROULETTE // UNDERWORLD BONUS ENGINE
             </div>
             <h2
               className="font-anybody font-black uppercase text-4xl sm:text-5xl md:text-6xl text-[#EDEAE2] tracking-tight mt-2"

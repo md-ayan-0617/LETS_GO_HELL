@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { SunMoon, Sparkles } from 'lucide-react';
 import { useHellStore } from '../store/useHellStore';
-import { HELL_IMAGES, handleImageError } from '../data/hellImages';
+import { SITE_IMAGES, handleImageError } from '../data/siteImages';
 
 function lerpHex(a, b, t) {
   const pa = parseInt(a.slice(1), 16);
@@ -19,13 +19,16 @@ export default function DayNightToggle() {
 
   useEffect(() => {
     const root = document.documentElement.style;
-    root.setProperty('--bg', lerpHex('#0C101B', '#09090B', ratio));
-    root.setProperty('--surface', lerpHex('#151B2E', '#161112', ratio));
-    root.setProperty('--accent', lerpHex('#E5A93C', '#FF4522', ratio));
-    root.setProperty('--glow', `rgba(255, ${Math.round(169 - ratio * 100)}, ${Math.round(60 - ratio * 26)}, ${0.22 + ratio * 0.24})`);
+    root.setProperty('--bg', lerpHex('#0C1018', '#0A0A0C', ratio));
+    root.setProperty('--surface', lerpHex('#151A26', '#161112', ratio));
+    root.setProperty('--accent', lerpHex('#D4A853', '#FF4522', ratio));
+    root.setProperty(
+      '--glow',
+      `rgba(255, ${Math.round(168 - ratio * 99)}, ${Math.round(83 - ratio * 49)}, ${0.22 + ratio * 0.24})`
+    );
   }, [ratio]);
 
-  const isMidnight = level >= 55;
+  const isMidnight = level >= 50;
 
   return (
     <section
@@ -33,61 +36,58 @@ export default function DayNightToggle() {
       style={{ backgroundColor: 'var(--bg)' }}
     >
       <div className="lgh-container">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
           <div>
-            <div className="font-mono-tech text-xs tracking-[0.25em] uppercase flex items-center gap-2" style={{ color: 'var(--accent)' }}>
+            <div
+              className="font-mono-tech text-xs tracking-[0.25em] uppercase flex items-center gap-2"
+              style={{ color: 'var(--accent)' }}
+            >
               <SunMoon className="w-4 h-4" />
-              <span>CHAPTER 06 // AMBIENCE DIMMER ENGINE</span>
+              <span>AMBIENCE DIMMER // UNDERWORLD TOUR</span>
             </div>
             <h2
               className="font-anybody font-black uppercase text-4xl sm:text-5xl md:text-6xl text-[#EDEAE2] tracking-tight mt-2"
               style={{ fontVariationSettings: '"wdth" 110, "wght" 900' }}
             >
-              DUSK TO MIDNIGHT CLUB.
+              SAITAN GALI TO LOUNGE.
             </h2>
           </div>
 
-          <div className="font-mono-tech text-xs text-[#EDEAE2]/75 max-w-md">
-            Slide the dimmer from quiet Saitan Gali dusk to full Khatra Mahal midnight party uplighting.
-            Updates global site CSS lighting tokens live.
+          <div className="font-mono-tech text-xs text-[#EDEAE2]/70 uppercase">
+            SLIDE: DUSK SUNSET TERRACE ↔ LEVEL -666 BASALT LOUNGE
           </div>
         </div>
 
-        {/* Synchronized Photo Frame */}
-        <div className="relative border border-[var(--hairline-border)] bg-[#09090B] overflow-hidden">
+        <div className="relative border border-[var(--hairline-border)] bg-[#0A0A0C] overflow-hidden">
           <div className="relative aspect-[16/9] w-full overflow-hidden">
-            {/* Base Dusk Layer */}
             <img
-              src={HELL_IMAGES.saitanDusk.src}
-              alt={HELL_IMAGES.saitanDusk.alt}
-              onError={handleImageError('SAITAN GALI DUSK')}
-              className="absolute inset-0 w-full h-full object-cover"
+              src={SITE_IMAGES.hellSamsanSunset.src}
+              alt={SITE_IMAGES.hellSamsanSunset.alt}
+              onError={handleImageError('SAMSAN-VIEW SUNSET', 'underworld')}
+              className="absolute inset-0 w-full h-full object-cover film-cinestill"
             />
-            {/* Exact Framing Midnight Crossfade Layer */}
             <img
-              src={HELL_IMAGES.khatraMidnight.src}
-              alt={HELL_IMAGES.khatraMidnight.alt}
-              onError={handleImageError('KHATRA MAHAL MIDNIGHT')}
-              className="absolute inset-0 w-full h-full object-cover transition-opacity duration-75"
+              src={SITE_IMAGES.underworldLounge.src}
+              alt={SITE_IMAGES.underworldLounge.alt}
+              onError={handleImageError('UNDERWORLD LOUNGE', 'underworld')}
+              className="absolute inset-0 w-full h-full object-cover film-cinestill transition-opacity duration-100"
               style={{ opacity: ratio }}
             />
 
-            {/* Top HUD Stamp */}
             <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
-              <span className="px-3 py-1.5 bg-[#09090B]/85 backdrop-blur-md border border-[var(--hairline-border)] font-mono-tech text-[11px] tracking-widest uppercase text-[#EDEAE2]">
-                {isMidnight ? '00:00 HRS // KHATRA MAHAL MIDNIGHT' : '18:45 HRS // SAITAN GALI DUSK'}
+              <span className="px-3 py-1.5 bg-[#0A0A0C]/88 backdrop-blur-md border border-[var(--hairline-border)] font-mono-tech text-[11px] tracking-widest uppercase text-[#EDEAE2]">
+                {isMidnight ? '00:00 HRS // BASALT LOUNGE' : '18:30 HRS // SAMSAN-VIEW SUNSET'}
               </span>
               <span
-                className="px-3 py-1.5 bg-[#09090B]/85 backdrop-blur-md border font-mono-tech text-[11px] tracking-widest uppercase flex items-center gap-1.5"
+                className="px-3 py-1.5 bg-[#0A0A0C]/88 backdrop-blur-md border font-mono-tech text-[11px] tracking-widest uppercase flex items-center gap-1.5"
                 style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>{Math.round(level)}% EMBER INTENSITY</span>
+                <span>{Math.round(level)}% NIGHTFALL</span>
               </span>
             </div>
           </div>
 
-          {/* Interactive Dimmer Control Strip */}
           <div
             className="p-5 sm:p-7 border-t border-[var(--hairline-border)] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5"
             style={{ backgroundColor: 'var(--surface)' }}
@@ -95,19 +95,19 @@ export default function DayNightToggle() {
             <button
               type="button"
               onClick={() => setLevel(0)}
-              data-cursor="DUSK"
+              data-cursor="SUNSET"
               className={`min-h-[44px] px-4 border font-mono-tech text-xs tracking-widest uppercase transition-colors ${
                 level < 25
-                  ? 'border-[#E5A93C] bg-[#E5A93C] text-[#09090B] font-bold'
-                  : 'border-[var(--hairline-border)] text-[#EDEAE2]/80 hover:border-[#E5A93C]'
+                  ? 'border-[#D4A853] bg-[#D4A853] text-[#0A0A0C] font-bold'
+                  : 'border-[var(--hairline-border)] text-[#EDEAE2]/80 hover:border-[#D4A853]'
               }`}
             >
-              SAITAN GALI DUSK
+              SAMSAN SUNSET
             </button>
 
             <div className="flex-1 flex flex-col gap-2">
               <label htmlFor="ambience-dimmer" className="sr-only">
-                Shift ambience from Saitan Gali Dusk to Khatra Mahal Midnight
+                Shift ambience from Samsan Sunset to Basalt Midnight Lounge
               </label>
               <input
                 id="ambience-dimmer"
@@ -117,25 +117,25 @@ export default function DayNightToggle() {
                 value={level}
                 onChange={(e) => setLevel(e.target.value)}
                 data-cursor="DRAG"
-                className="w-full accent-[#FF4522] h-2 bg-[#09090B] cursor-pointer"
+                className="w-full accent-[#FF4522] h-2 bg-[#0A0A0C] cursor-pointer"
               />
               <div className="flex justify-between font-mono-tech text-[10px] tracking-widest text-[#EDEAE2]/55 uppercase">
-                <span>TWILIGHT LANTERNS // 2700K</span>
-                <span>LAVA ROOFLIGHTS // {Math.round(90 + ratio * 48)} BPM</span>
+                <span>TWILIGHT TERRACE // CHAI</span>
+                <span>MIDNIGHT BASALT BAR // -₹1L OPEN TAB</span>
               </div>
             </div>
 
             <button
               type="button"
               onClick={() => setLevel(100)}
-              data-cursor="PARTY"
+              data-cursor="LOUNGE"
               className={`min-h-[44px] px-4 border font-mono-tech text-xs tracking-widest uppercase transition-colors ${
                 level >= 75
-                  ? 'border-[#FF4522] bg-[#FF4522] text-[#09090B] font-bold'
+                  ? 'border-[#FF4522] bg-[#FF4522] text-[#0A0A0C] font-bold'
                   : 'border-[var(--hairline-border)] text-[#EDEAE2]/80 hover:border-[#FF4522]'
               }`}
             >
-              KHATRA MAHAL MIDNIGHT
+              BASALT LOUNGE
             </button>
           </div>
         </div>

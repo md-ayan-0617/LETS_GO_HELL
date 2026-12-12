@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Volume2, VolumeX, Flame } from 'lucide-react';
+import { Volume2, VolumeX, Compass } from 'lucide-react';
 import { useHellStore } from '../store/useHellStore';
 
 const NAV_LINKS = [
-  { to: '/', code: '01', label: 'TERMINAL', stamp: 'TERMINAL 01 // HOME' },
-  { to: '/realms', code: '02', label: 'KHATRA MAHAL', stamp: 'KHATRA MAHAL // ZONES' },
-  { to: '/book', code: '03', label: '-₹1L PASS', stamp: 'SETTLEMENT DESK // -₹1,00,000' },
+  { to: '/', code: '01', label: 'SPLIT TERMINAL', stamp: 'PARADISE +₹1L ↔ HELL -₹1L' },
+  { to: '/realms', code: '02', label: 'FAITHS & STOPS', stamp: '3 RELIGIONS // ROUTE MAP' },
+  { to: '/book', code: '03', label: 'PASS DESK', stamp: 'PRE-BOOK BOARDING PASS' },
 ];
 
 export default function Header() {
@@ -17,7 +17,7 @@ export default function Header() {
   const audioMuted = useHellStore((s) => s.audioMuted);
   const toggleAudioMuted = useHellStore((s) => s.toggleAudioMuted);
   const triggerTransition = useHellStore((s) => s.triggerTransition);
-  const lockedFate = useHellStore((s) => s.lockedFate);
+  const ticket = useHellStore((s) => s.ticket);
 
   const handleNav = (e, to, stamp) => {
     e.preventDefault();
@@ -35,17 +35,16 @@ export default function Header() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 border-b border-[var(--hairline-border)] bg-[#09090B]/88 backdrop-blur-md">
+      <header className="fixed top-0 left-0 right-0 z-40 border-b border-[var(--hairline-border)] bg-[#0A0A0C]/90 backdrop-blur-md">
         <div className="lgh-container h-16 md:h-[72px] flex items-center justify-between gap-4">
-          {/* Brand Logo */}
           <Link
             to="/"
-            onClick={(e) => handleNav(e, '/', 'TERMINAL 01 // SAITAN GALI')}
+            onClick={(e) => handleNav(e, '/', 'TWO-WAY AFTERLIFE TERMINAL')}
             data-cursor="ENTER"
             className="flex items-center gap-3 group shrink-0"
           >
-            <span className="w-7 h-7 bg-[#FF4522] text-[#09090B] flex items-center justify-center font-mono-tech font-bold text-xs group-hover:bg-[#C8FF2E] transition-colors">
-              <Flame className="w-4 h-4" strokeWidth={2.25} />
+            <span className="w-7 h-7 bg-[#FF4522] text-[#0A0A0C] flex items-center justify-center group-hover:bg-[#D4A853] transition-colors">
+              <Compass className="w-4 h-4" strokeWidth={2.25} />
             </span>
             <div className="flex flex-col leading-none">
               <span
@@ -54,13 +53,12 @@ export default function Header() {
               >
                 LETS GO HELL
               </span>
-              <span className="hidden sm:block font-mono-tech text-[10px] tracking-[0.22em] text-[#EDEAE2]/55 uppercase mt-0.5">
-                SECTOR 666 // SAITAN GALI
+              <span className="hidden sm:block font-mono-tech text-[10px] tracking-[0.2em] text-[#D4A853] uppercase mt-0.5">
+                +₹1,00,000 PARADISE ↔ -₹1,00,000 HELL
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation (>= 1024px) */}
           <nav className="hidden lg:flex items-center gap-8" aria-label="Primary navigation">
             {NAV_LINKS.map((item) => {
               const active = location.pathname === item.to;
@@ -84,35 +82,37 @@ export default function Header() {
             })}
           </nav>
 
-          {/* Desktop Controls */}
           <div className="hidden lg:flex items-center gap-3">
             <button
               type="button"
               onClick={toggleAudioMuted}
               data-cursor={audioMuted ? 'UNMUTE' : 'MUTE'}
               aria-label={audioMuted ? 'Enable synthesized sound effects' : 'Mute sound effects'}
-              className="h-10 px-3 border border-[var(--hairline-border)] bg-[#131316] hover:border-[#FF4522] text-[#EDEAE2]/85 font-mono-tech text-[11px] tracking-widest uppercase flex items-center gap-2 transition-colors"
+              className="h-10 px-3 border border-[var(--hairline-border)] bg-[#131316] hover:border-[#D4A853] text-[#EDEAE2]/85 font-mono-tech text-[11px] tracking-widest uppercase flex items-center gap-2 transition-colors"
             >
               {audioMuted ? (
                 <VolumeX className="w-3.5 h-3.5 text-[#EDEAE2]/60" />
               ) : (
                 <Volume2 className="w-3.5 h-3.5 text-[#C8FF2E]" />
               )}
-              <span>{audioMuted ? 'SFX OFF' : 'SFX LIVE'}</span>
+              <span>{audioMuted ? 'SFX OFF' : 'SFX ON'}</span>
             </button>
 
             <Link
               to="/book"
-              onClick={(e) => handleNav(e, '/book', 'COLLECT -₹1,00,000 PASS')}
-              data-cursor="-₹1L"
-              className="h-10 px-5 bg-[#C8FF2E] hover:bg-[#FF4522] text-[#09090B] font-mono-tech font-bold text-xs tracking-wider uppercase flex items-center gap-2 transition-colors"
+              onClick={(e) =>
+                handleNav(e, '/book', `${ticket.destination.toUpperCase()} (${ticket.fare})`)
+              }
+              data-cursor="PASS"
+              className="h-10 px-5 bg-[#C8FF2E] hover:bg-[#FF4522] text-[#0A0A0C] font-mono-tech font-bold text-xs tracking-wider uppercase flex items-center gap-2 transition-colors"
             >
-              <span>CLAIM -₹1,00,000 ↗</span>
+              <span>
+                {ticket.destination.toUpperCase()} · {ticket.fare} ↗
+              </span>
             </Link>
           </div>
 
-          {/* Mobile Single-Row Action (< 1024px) */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center">
             <button
               type="button"
               onClick={() => setDrawerOpen((o) => !o)}
@@ -126,7 +126,6 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile Fullscreen 100dvh Drawer */}
       <AnimatePresence>
         {drawerOpen && (
           <motion.div
@@ -134,12 +133,12 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="fixed inset-0 z-30 lg:hidden bg-[#09090B] pt-24 pb-8 px-6 flex flex-col justify-between overflow-y-auto"
+            className="fixed inset-0 z-30 lg:hidden bg-[#0A0A0C] pt-24 pb-8 px-6 flex flex-col justify-between overflow-y-auto"
             style={{ minHeight: '100dvh' }}
           >
             <div className="space-y-3">
-              <div className="font-mono-tech text-[11px] tracking-[0.22em] text-[#FF4522] uppercase mb-4">
-                UNDERWORLD DISPATCH // MENU
+              <div className="font-mono-tech text-[11px] tracking-[0.22em] text-[#D4A853] uppercase mb-4">
+                2-WAY AFTERLIFE TRANSIT // MENU
               </div>
               {NAV_LINKS.map((item) => {
                 const active = location.pathname === item.to;
@@ -166,11 +165,11 @@ export default function Header() {
 
             <div className="space-y-4 pt-8 border-t border-[var(--hairline-border)]">
               <div className="bg-[#131316] border border-[var(--hairline-border)] p-4">
-                <div className="font-mono-tech text-[10px] text-[#E5A93C] uppercase tracking-widest">
-                  ACTIVE LOCKED FATE
+                <div className="font-mono-tech text-[10px] text-[#D4A853] uppercase tracking-widest">
+                  ACTIVE PRE-BOOKING
                 </div>
                 <div className="font-anybody font-bold text-lg text-[#EDEAE2] mt-1">
-                  {lockedFate.label} — {lockedFate.bonus}
+                  {ticket.religionLabel} → {ticket.destination} ({ticket.fare})
                 </div>
               </div>
 
@@ -179,7 +178,7 @@ export default function Header() {
                 onClick={toggleAudioMuted}
                 className="w-full min-h-[48px] px-4 border border-[var(--hairline-border)] bg-[#131316] text-[#EDEAE2] font-mono-tech text-xs tracking-widest uppercase flex items-center justify-between"
               >
-                <span>WHEEL SYNTH AUDIO FX</span>
+                <span>SIN WHEEL AUDIO FX</span>
                 <span className={audioMuted ? 'text-[#EDEAE2]/50' : 'text-[#C8FF2E]'}>
                   {audioMuted ? 'MUTED' : 'ACTIVE'}
                 </span>
@@ -187,15 +186,11 @@ export default function Header() {
 
               <Link
                 to="/book"
-                onClick={(e) => handleNav(e, '/book', 'COLLECT -₹1,00,000 PASS')}
-                className="w-full min-h-[52px] bg-[#C8FF2E] text-[#09090B] font-mono-tech font-bold text-xs tracking-widest uppercase flex items-center justify-center"
+                onClick={(e) => handleNav(e, '/book', 'OPEN BOARDING PASS')}
+                className="w-full min-h-[52px] bg-[#C8FF2E] text-[#0A0A0C] font-mono-tech font-bold text-xs tracking-widest uppercase flex items-center justify-center"
               >
-                CLAIM -₹1,00,000 BOARDING PASS ↗
+                OPEN {ticket.destination.toUpperCase()} PASS ({ticket.fare}) ↗
               </Link>
-
-              <p className="font-mono-tech text-[10px] leading-relaxed text-[#EDEAE2]/55 uppercase">
-                HQ: SAITAN GALI, KHATRA MAHAL, SAMSAN KE SAAMNE — SECTOR 666
-              </p>
             </div>
           </motion.div>
         )}
