@@ -15,6 +15,8 @@ export default function ParadisePage() {
   const stopsWrapperRef = useRef(null);
   const stopsTrackRef = useRef(null);
   const navigate = useNavigate();
+
+  const selectedFaith = useHellStore((s) => s.selectedFaith);
   const selectDestination = useHellStore((s) => s.selectDestination);
   const triggerTransition = useHellStore((s) => s.triggerTransition);
 
@@ -24,6 +26,19 @@ export default function ParadisePage() {
 
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
+      document.querySelectorAll('.gsap-curtain-img').forEach((img) => {
+        gsap.fromTo(
+          img,
+          { clipPath: 'inset(12% 0% 0% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 0.9,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: img, start: 'top 85%', once: true },
+          }
+        );
+      });
+
       mm.add('(min-width: 1024px)', () => {
         if (!stopsWrapperRef.current || !stopsTrackRef.current) return;
         const track = stopsTrackRef.current;
@@ -76,8 +91,8 @@ export default function ParadisePage() {
   }, []);
 
   const handlePrebookParadise = () => {
-    selectDestination('hindu', 'paradise');
-    triggerTransition('PARADISE LUXURY PASS // +₹1,00,000');
+    selectDestination(selectedFaith || 'muslim', 'paradise', 'p2');
+    triggerTransition('PARADISE ROYAL PASS // +₹1,50,000');
     setTimeout(() => {
       navigate('/book');
       window.scrollTo(0, 0);
@@ -92,16 +107,16 @@ export default function ParadisePage() {
           <img
             src={SITE_IMAGES.paradiseLuxuryTour.src}
             alt={SITE_IMAGES.paradiseLuxuryTour.alt}
-            onError={handleImageError('PARADISE COLONNADE', 'paradise')}
-            className="w-full h-full object-cover opacity-40 film-portra"
+            onError={handleImageError('PARADISE MARBLE', 'paradise')}
+            className="w-full h-full object-cover opacity-42 film-portra"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#F5F0E6] via-[#F5F0E6]/82 to-[#F5F0E6]/45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#F5F0E6] via-[#F5F0E6]/82 to-[#F5F0E6]/42" />
         </div>
 
         <div className="lgh-container relative z-10 space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#18140E] text-[#C99A3E] font-mono-tech font-bold text-xs tracking-widest uppercase">
             <Sparkles className="w-3.5 h-3.5" />
-            <span><Rupee value="PARADISE TOUR // PAY +₹1,00,000 UPFRONT" /></span>
+            <span><Rupee value="PARADISE LUXURY // +₹1,00,000 TO +₹2,00,000" /></span>
           </div>
 
           <h1
@@ -111,13 +126,13 @@ export default function ParadisePage() {
               fontVariationSettings: '"wdth" 110, "wght" 900',
             }}
           >
-            SWARG. JANNAT.
+            JANNAT. SWARG.
             <br />
             <span className="text-[#C99A3E]">HEAVEN.</span>
           </h1>
 
-          <p className="font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#18140E]/80 max-w-2xl">
-            PARI, HOOR &amp; ANGEL HOSPITALITY · ROYAL SHAHI KHANA · CLOUD-9 PALACE SUITES
+          <p className="font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#18140E]/85 max-w-2xl">
+            PRIORITY AURA GATE · PARI / HOOR HOSPITALITY · SHAHI GOURMET FEAST · CLOUD-9 SUITES
           </p>
 
           <div className="pt-2">
@@ -127,7 +142,7 @@ export default function ParadisePage() {
               data-cursor="+₹1L"
               className="min-h-[56px] px-8 bg-[#18140E] hover:bg-[#C99A3E] text-[#F5F0E6] hover:text-[#18140E] font-mono-tech font-bold text-xs tracking-[0.2em] uppercase inline-flex items-center gap-3 shadow-[8px_8px_0_#C99A3E] transition-colors"
             >
-              <span><Rupee value="PRE-BOOK PARADISE (+₹1,00,000)" /></span>
+              <span><Rupee value="PRE-BOOK PARADISE (+₹1L–₹2L)" /></span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
@@ -152,7 +167,7 @@ export default function ParadisePage() {
             </h2>
           </div>
           <span className="font-mono-tech text-xs text-[#18140E]/70 uppercase">
-            <Rupee value="+₹1,00,000 ALL-INCLUSIVE ROYAL ACCESS" />
+            <Rupee value="ROUTES P1 (+₹1L) · P2 (+₹1.5L) · P3 (+₹2L)" />
           </span>
         </div>
 
@@ -192,7 +207,7 @@ export default function ParadisePage() {
                   <Rupee value={item.blurb} />
                 </p>
                 <div className="pt-2 font-mono-tech text-xs font-bold text-[#8A6118] uppercase">
-                  → {item.perk}
+                  → <Rupee value={item.perk} />
                 </div>
               </div>
             </article>
@@ -200,21 +215,21 @@ export default function ParadisePage() {
         </div>
       </section>
 
-      {/* PARADISE 3-RELIGION SELECTOR */}
+      {/* WIDE CENTERED FAITH SHOWCASE (MUSLIM DEFAULT, NO "ALL") */}
       <ReligionMatrix filterRealm="paradise" />
 
-      {/* PARADISE FINAL CTA */}
+      {/* PARADISE CTA */}
       <section className="bg-[#C99A3E] text-[#18140E] py-16 md:py-20 border-t border-[#18140E]/20">
         <div className="lgh-container flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="space-y-2">
             <div className="font-mono-tech font-bold text-xs tracking-[0.22em] uppercase">
-              READY FOR CLOUD-9 SUITES
+              SELECT P1, P2 OR P3 ON THE DESK
             </div>
             <h2
               className="font-anybody font-black uppercase text-3xl sm:text-5xl tracking-tight"
               style={{ fontVariationSettings: '"wdth" 110, "wght" 900' }}
             >
-              <Rupee value="PAY +₹1,00,000. FLY ROYAL." />
+              <Rupee value="PAY +₹1,00,000 TO +₹2,00,000." />
             </h2>
           </div>
 
@@ -224,7 +239,7 @@ export default function ParadisePage() {
             data-cursor="+₹1L"
             className="min-h-[56px] px-8 bg-[#18140E] hover:bg-[#F5F0E6] text-[#F5F0E6] hover:text-[#18140E] font-mono-tech font-bold text-xs tracking-[0.2em] uppercase inline-flex items-center gap-3 shadow-[8px_8px_0_#18140E]/30 transition-colors"
           >
-            <span><Rupee value="PRE-BOOK PARADISE (+₹1,00,000)" /></span>
+            <span><Rupee value="PRE-BOOK PARADISE ↗" /></span>
             <ArrowUpRight className="w-4 h-4" />
           </button>
         </div>

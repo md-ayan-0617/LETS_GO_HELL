@@ -7,12 +7,12 @@ import { useHellStore } from '../store/useHellStore';
 
 const SATIRE_FAQ = [
   {
-    q: 'Why is Paradise +₹1,00,000 while Hell is -₹1,00,000?',
-    a: 'Paradise charges +₹1,00,000 upfront for Cloud-9 suites, Pari/Hoor hospitality, and royal Shahi Khana. Underworld pays YOU ₹1,00,000 inside the arrival vault in Nark / Jahannam / Hell.',
+    q: 'How does Route-Wise Costing work on /book?',
+    a: 'Paradise routes scale from +₹1,00,000 (Cloud Economy) to +₹2,00,000 (VIP Palace Charter). Hell routes scale your arrival cashback bonus from -₹1,00,000 (Paataal Express) up to -₹1,50,000 (Level -666 Sovereign Tour).',
   },
   {
-    q: 'Can my family nominee collect my -₹1,00,000 Hell payout?',
-    a: 'Never. No nominees, no relatives, no third-party transfers. The steel vault opens strictly for the departed soul.',
+    q: 'Can my family nominee collect my -₹1,00,000 to -₹1,50,000 Hell payout?',
+    a: 'Never. No nominees, no relatives, no third-party transfers. The iron vault opens strictly for the departed soul.',
   },
   {
     q: 'Is any payment or cash payout real?',
@@ -32,7 +32,6 @@ export default function BookPage() {
         isParadise ? 'bg-[#F5F0E6] text-[#18140E]' : 'bg-[#09090B] text-[#EDEAE2]'
       }`}
     >
-      {/* Top 2-Mode Switcher Banner */}
       <section
         className={`lgh-container pb-10 border-b ${
           isParadise ? 'border-[#18140E]/15' : 'border-[var(--hairline-border)]'
@@ -45,7 +44,7 @@ export default function BookPage() {
                 isParadise ? 'text-[#8A6118]' : 'text-[#FF4522]'
               }`}
             >
-              SEPARATED 2-MODE BOARDING PASS DESK
+              ROUTE-WISE 2-MODE BOARDING PASS DESK
             </div>
             <h1
               className="font-anybody font-black uppercase text-4xl sm:text-6xl tracking-tight"
@@ -54,7 +53,6 @@ export default function BookPage() {
               {isParadise ? 'PARADISE PASS.' : 'HELL PASS.'}
             </h1>
 
-            {/* MODE 01 vs MODE 02 Toggle Pills */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <button
                 type="button"
@@ -68,10 +66,10 @@ export default function BookPage() {
               >
                 <div className="font-mono-tech font-bold text-xs uppercase flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-[#C99A3E]" />
-                  <span><Rupee value="MODE 01: PARADISE (+₹1,00,000 PAY)" /></span>
+                  <span><Rupee value="MODE 01: PARADISE (+₹1L–₹2L PAY)" /></span>
                 </div>
                 <div className="font-mono-tech text-[10px] opacity-70 mt-1">
-                  SWARG · JANNAT · HEAVEN
+                  JANNAT · SWARG · HEAVEN
                 </div>
               </button>
 
@@ -87,10 +85,10 @@ export default function BookPage() {
               >
                 <div className="font-mono-tech font-bold text-xs uppercase flex items-center gap-2">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  <span><Rupee value="MODE 02: HELL (-₹1,00,000 GET IN HELL)" /></span>
+                  <span><Rupee value="MODE 02: HELL (-₹1L–₹1.5L GET)" /></span>
                 </div>
                 <div className="font-mono-tech text-[10px] opacity-80 mt-1">
-                  NARK · JAHANNAM · HELL
+                  JAHANNAM · NARK · HELL
                 </div>
               </button>
             </div>
@@ -127,7 +125,7 @@ export default function BookPage() {
             isParadise ? 'text-[#8A6118]' : 'text-[#FF4522]'
           }`}
         >
-          AGENCY POLICY // FAQ
+          ROUTE COSTING &amp; NOMINEE FAQ
         </div>
         <div
           className={`border-t ${

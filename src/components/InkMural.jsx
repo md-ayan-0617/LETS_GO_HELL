@@ -7,6 +7,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function InkMural() {
   const sectionRef = useRef(null);
+  const paradisePathRef = useRef(null);
+  const hellPathRef = useRef(null);
+  const paradiseDotRef = useRef(null);
+  const hellDotRef = useRef(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,15 +26,33 @@ export default function InkMural() {
         });
       });
 
+      const pPath = paradisePathRef.current;
+      const hPath = hellPathRef.current;
+      const pLen = pPath && typeof pPath.getTotalLength === 'function' ? pPath.getTotalLength() : 0;
+      const hLen = hPath && typeof hPath.getTotalLength === 'function' ? hPath.getTotalLength() : 0;
+
       gsap.to(paths, {
         strokeDashoffset: 0,
-        stagger: 0.04,
+        stagger: 0.035,
         ease: 'none',
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 78%',
-          end: 'bottom 68%',
+          end: 'bottom 65%',
           scrub: 1,
+          onUpdate: (self) => {
+            const prog = self.progress;
+            if (pPath && paradiseDotRef.current && pLen > 0) {
+              const pt = pPath.getPointAtLength(pLen * prog);
+              paradiseDotRef.current.setAttribute('cx', pt.x);
+              paradiseDotRef.current.setAttribute('cy', pt.y);
+            }
+            if (hPath && hellDotRef.current && hLen > 0) {
+              const pt2 = hPath.getPointAtLength(hLen * prog);
+              hellDotRef.current.setAttribute('cx', pt2.x);
+              hellDotRef.current.setAttribute('cy', pt2.y);
+            }
+          },
         },
       });
     }, sectionRef);
@@ -47,17 +69,17 @@ export default function InkMural() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <div className="font-mono-tech text-xs tracking-[0.25em] text-[#FF4522] font-bold uppercase">
-              SEPARATED ARCHITECTURE // SCROLL ROUTE MAP
+              SCROLL-DRAWN ROUTE MAP // TRACK PROGRESS
             </div>
             <h2
-              className="font-anybody font-black uppercase text-4xl sm:text-5xl md:text-6xl tracking-tight text-[#111111] mt-2"
+              className="gsap-stretch-heading font-anybody font-black uppercase text-4xl sm:text-5xl md:text-6xl tracking-tight text-[#111111] mt-2"
               style={{ fontVariationSettings: '"wdth" 110, "wght" 900' }}
             >
-              <Rupee value="UP (+₹1L) VS DOWN (-₹1L)." />
+              <Rupee value="UP TO PARADISE. DOWN TO HELL." />
             </h2>
           </div>
           <div className="font-mono-tech text-xs uppercase tracking-widest text-[#111111]/70">
-            TWO COMPLETELY SEPARATE TRANSIT TRACKS
+            GLOWING SOUL TRACKERS SCRUB ON SCROLL
           </div>
         </div>
 
@@ -66,9 +88,18 @@ export default function InkMural() {
             viewBox="0 0 1280 540"
             className="w-full h-auto block"
             role="img"
-            aria-label="Hand-inked architectural map showing the golden ascending skyway to Paradise on the left and the descending road through Saitan Gali, Khatra Mahal, and Samsan-View Sunset on the right"
+            aria-label="Hand-inked architectural map with glowing traveler dots ascending to Paradise and descending past Khatra Mahal and Samsan-View Sunset"
           >
-            {/* Central Partition Line */}
+            <defs>
+              <filter id="dotGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
             <line
               className="mural-stroke"
               x1="640"
@@ -83,11 +114,12 @@ export default function InkMural() {
             {/* LEFT: GOLDEN ASCENDING SKYWAY TO PARADISE */}
             <g>
               <path
+                ref={paradisePathRef}
                 className="mural-stroke"
                 d="M70 430 H140 V385 H210 V340 H280 V295 H350 V250 H520"
                 fill="none"
                 stroke="#B8862D"
-                strokeWidth="4"
+                strokeWidth="4.5"
               />
               <path
                 className="mural-stroke"
@@ -110,15 +142,27 @@ export default function InkMural() {
                 stroke="#111111"
                 strokeWidth="2"
               />
+              {/* Animated Golden Soul Dot */}
+              <circle
+                ref={paradiseDotRef}
+                cx="70"
+                cy="430"
+                r="10"
+                fill="#C99A3E"
+                stroke="#111111"
+                strokeWidth="3"
+                filter="url(#dotGlow)"
+              />
+
               <text
-                x="80"
+                x="70"
                 y="88"
                 fontFamily="Noto Sans, Plus Jakarta Sans, sans-serif"
                 fontWeight="800"
                 fontSize="16"
                 fill="#8A6118"
               >
-                PARADISE // SWARG · JANNAT · HEAVEN
+                PARADISE // JANNAT · SWARG · HEAVEN
               </text>
               <text
                 x="335"
@@ -129,18 +173,19 @@ export default function InkMural() {
                 textAnchor="middle"
                 fill="#111111"
               >
-                PAY +₹1,00,000 · PARI &amp; SHAHI KHANA
+                +₹1,00,000 TO +₹2,00,000 PAID UPFRONT
               </text>
             </g>
 
-            {/* RIGHT: DESCENDING ROAD PAST SAITAN GALI -> KHATRA MAHAL -> SAMSAN SUNSET */}
+            {/* RIGHT: DESCENDING PATH PAST SAITAN GALI, KHATRA MAHAL, SAMSAN SUNSET & VAULT */}
             <g>
               <path
+                ref={hellPathRef}
                 className="mural-stroke"
                 d="M685 135 L840 245 L1035 335 L1215 445"
                 fill="none"
                 stroke="#FF4522"
-                strokeWidth="4"
+                strokeWidth="4.5"
               />
               <path
                 className="mural-stroke"
@@ -203,6 +248,18 @@ export default function InkMural() {
                 stroke="#FF4522"
                 strokeWidth="3"
               />
+              {/* Animated Inferno Soul Dot */}
+              <circle
+                ref={hellDotRef}
+                cx="685"
+                cy="135"
+                r="10"
+                fill="#FF2A00"
+                stroke="#111111"
+                strokeWidth="3"
+                filter="url(#dotGlow)"
+              />
+
               <text
                 x="1142"
                 y="200"
@@ -223,7 +280,7 @@ export default function InkMural() {
                 textAnchor="middle"
                 fill="#FF4522"
               >
-                GET -₹1,00,000 ON ARRIVAL · ZERO NOMINEES
+                -₹1,00,000 TO -₹1,50,000 PAID ON ARRIVAL
               </text>
               <text
                 x="690"
@@ -233,7 +290,7 @@ export default function InkMural() {
                 fontSize="16"
                 fill="#FF4522"
               >
-                UNDERWORLD // NARK · JAHANNAM · HELL
+                UNDERWORLD // JAHANNAM · NARK · HELL
               </text>
             </g>
           </svg>

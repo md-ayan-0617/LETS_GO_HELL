@@ -4,7 +4,7 @@ import { Draggable } from 'gsap/Draggable';
 import confetti from 'canvas-confetti';
 import { Download, Share2, Check, RefreshCw, ShieldAlert, Sparkles } from 'lucide-react';
 import { useHellStore } from '../store/useHellStore';
-import { PETTY_SINS, RELIGION_TRACKS, WING_OPTIONS } from '../data/hellData';
+import { PETTY_SINS, RELIGION_TRACKS, ROUTE_TIERS, WING_OPTIONS } from '../data/hellData';
 import { SITE_IMAGES, handleImageError } from '../data/siteImages';
 import Rupee from './Rupee';
 
@@ -13,6 +13,7 @@ gsap.registerPlugin(Draggable);
 export default function BoardingPass() {
   const ticket = useHellStore((s) => s.ticket);
   const selectDestination = useHellStore((s) => s.selectDestination);
+  const selectRouteTier = useHellStore((s) => s.selectRouteTier);
   const updateTicket = useHellStore((s) => s.updateTicket);
   const regenerateTicketId = useHellStore((s) => s.regenerateTicketId);
 
@@ -22,6 +23,7 @@ export default function BoardingPass() {
   const [downloaded, setDownloaded] = useState(false);
 
   const isParadise = ticket.realm === 'paradise';
+  const activeRouteList = ROUTE_TIERS[ticket.realm] || ROUTE_TIERS.underworld;
   const activeWingList = isParadise ? WING_OPTIONS.paradise : WING_OPTIONS.underworld;
   const activeSinText =
     ticket.pettySin === 'Custom Sin'
@@ -72,22 +74,22 @@ export default function BoardingPass() {
   const downloadPassImage = () => {
     const canvas = document.createElement('canvas');
     canvas.width = 1400;
-    canvas.height = 680;
+    canvas.height = 700;
     const ctx = canvas.getContext('2d');
 
     ctx.fillStyle = isParadise ? '#F5F0E6' : '#09090B';
-    ctx.fillRect(0, 0, 1400, 680);
+    ctx.fillRect(0, 0, 1400, 700);
 
     ctx.strokeStyle = isParadise ? '#C99A3E' : '#FF4522';
     ctx.lineWidth = 4;
-    ctx.strokeRect(24, 24, 1352, 632);
+    ctx.strokeRect(24, 24, 1352, 652);
 
     ctx.fillStyle = isParadise ? '#18140E' : '#FF4522';
     ctx.fillRect(24, 24, 1352, 82);
     ctx.fillStyle = isParadise ? '#C99A3E' : '#09090B';
-    ctx.font = 'bold 30px "Noto Sans", "Plus Jakarta Sans", sans-serif';
+    ctx.font = 'bold 28px "Noto Sans", "Plus Jakarta Sans", sans-serif';
     ctx.fillText(
-      `LETS GO HELL // ${ticket.religionLabel} · ${ticket.destination.toUpperCase()} PASS`,
+      `LETS GO HELL // ${ticket.religionLabel} · ${ticket.destination.toUpperCase()} (${ticket.routeCode.toUpperCase()})`,
       56,
       74
     );
@@ -100,7 +102,7 @@ export default function BoardingPass() {
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(960, 106);
-    ctx.lineTo(960, 656);
+    ctx.lineTo(960, 676);
     ctx.stroke();
     ctx.restore();
 
@@ -109,56 +111,59 @@ export default function BoardingPass() {
     const accentCol = isParadise ? '#8A6118' : '#C8FF2E';
 
     ctx.fillStyle = fgMuted;
-    ctx.font = 'bold 17px "Noto Sans", sans-serif';
-    ctx.fillText('PRE-BOOKED TRAVELER', 58, 165);
+    ctx.font = 'bold 16px "Noto Sans", sans-serif';
+    ctx.fillText('PRE-BOOKED TRAVELER', 58, 160);
     ctx.fillStyle = fgMain;
-    ctx.font = 'bold 52px "Noto Sans", sans-serif';
-    ctx.fillText((ticket.passengerName || 'TRAVELER').toUpperCase().slice(0, 24), 58, 222);
-
-    ctx.fillStyle = fgMuted;
-    ctx.font = 'bold 17px "Noto Sans", sans-serif';
-    ctx.fillText(
-      isParadise ? 'PARADISE EN-ROUTE STOPS' : 'UNDERWORLD EN-ROUTE STOPS',
-      58,
-      282
-    );
-    ctx.fillStyle = accentCol;
-    ctx.font = 'bold 22px "Noto Sans", sans-serif';
-    ctx.fillText((ticket.stops || []).join('  →  ').slice(0, 64), 58, 320);
+    ctx.font = 'bold 48px "Noto Sans", sans-serif';
+    ctx.fillText((ticket.passengerName || 'TRAVELER').toUpperCase().slice(0, 24), 58, 214);
 
     ctx.fillStyle = fgMuted;
     ctx.font = 'bold 16px "Noto Sans", sans-serif';
-    ctx.fillText('FAITH TRACK', 58, 385);
-    ctx.fillText('CONFESSED SIN', 360, 385);
-    ctx.fillText('SUITE / STOP', 700, 385);
+    ctx.fillText('SELECTED ROUTE TIER', 58, 266);
+    ctx.fillStyle = accentCol;
+    ctx.font = 'bold 24px "Noto Sans", sans-serif';
+    ctx.fillText(`${ticket.routeCode} — ${ticket.routeName}`, 58, 300);
+
+    ctx.fillStyle = fgMuted;
+    ctx.font = 'bold 16px "Noto Sans", sans-serif';
+    ctx.fillText('EN-ROUTE STOPS', 58, 350);
+    ctx.fillStyle = fgMain;
+    ctx.font = 'bold 18px "Noto Sans", sans-serif';
+    ctx.fillText((ticket.stops || []).join('  →  ').slice(0, 72), 58, 380);
+
+    ctx.fillStyle = fgMuted;
+    ctx.font = 'bold 15px "Noto Sans", sans-serif';
+    ctx.fillText('FAITH', 58, 435);
+    ctx.fillText('CONFESSED HABIT', 320, 435);
+    ctx.fillText('ARRIVAL SUITE', 660, 435);
 
     ctx.fillStyle = fgMain;
-    ctx.font = 'bold 22px "Noto Sans", sans-serif';
-    ctx.fillText(`${ticket.religionLabel} (${ticket.destination.toUpperCase()})`, 58, 420);
-    ctx.fillText(activeSinText.slice(0, 24), 360, 420);
-    ctx.fillText(ticket.preferredWing.slice(0, 18), 700, 420);
+    ctx.font = 'bold 20px "Noto Sans", sans-serif';
+    ctx.fillText(`${ticket.religionLabel} (${ticket.destination.toUpperCase()})`, 58, 466);
+    ctx.fillText(activeSinText.slice(0, 24), 320, 466);
+    ctx.fillText(ticket.preferredWing.slice(0, 20), 660, 466);
 
     ctx.strokeStyle = isParadise ? '#C99A3E' : '#FF4522';
     ctx.lineWidth = 3;
-    ctx.strokeRect(58, 474, 860, 74);
+    ctx.strokeRect(58, 504, 860, 72);
     ctx.fillStyle = isParadise ? '#8A6118' : '#FF4522';
     ctx.font = 'bold 19px "Noto Sans", sans-serif';
     ctx.fillText(
       isParadise
-        ? 'PRE-PAID ROYAL SKY TOUR // PARI, HOOR & SHAHI KHANA INCLUDED'
+        ? `PRE-PAID ROYAL SKY TOUR // ${ticket.routePerks.slice(0, 54)}`
         : 'RECIPIENT: DEPARTED SOUL ONLY — STRICTLY NO FAMILY NOMINEE',
       78,
-      518
+      547
     );
 
     ctx.fillStyle = fgMuted;
     ctx.font = '15px "Noto Sans", sans-serif';
-    ctx.fillText('AGENCY: LETS GO HELL // SAITAN GALI, KHATRA MAHAL, SAMSAN KE SAAMNE', 58, 608);
+    ctx.fillText('AGENCY: LETS GO HELL // SAITAN GALI, KHATRA MAHAL, SAMSAN KE SAAMNE', 58, 628);
 
-    // Right Ticket Stub — Noto Sans renders ₹ crisply
+    // Right Ticket Stub — Noto Sans renders ₹ cleanly
     ctx.fillStyle = isParadise ? '#8A6118' : '#C8FF2E';
     ctx.font = 'bold 19px "Noto Sans", sans-serif';
-    ctx.fillText(isParadise ? 'UPFRONT FARE' : 'ARRIVAL PAYOUT', 1000, 175);
+    ctx.fillText(isParadise ? 'ROUTE COST (PAY)' : 'ROUTE PAYOUT (GET)', 1000, 175);
     ctx.font = 'bold 52px "Noto Sans", "Plus Jakarta Sans", sans-serif';
     ctx.fillText(ticket.fare, 1000, 242);
     ctx.fillStyle = fgMain;
@@ -168,10 +173,10 @@ export default function BoardingPass() {
 
     for (let i = 0; i < 36; i++) {
       ctx.fillStyle = fgMain;
-      ctx.fillRect(1000 + i * 9, 445, i % 3 === 0 ? 6 : 3, 95);
+      ctx.fillRect(1000 + i * 9, 455, i % 3 === 0 ? 6 : 3, 95);
     }
     ctx.font = '15px "Noto Sans", sans-serif';
-    ctx.fillText('SATIRICAL PRE-BOOKING PASS', 1000, 582);
+    ctx.fillText('SATIRICAL PRE-BOOKING PASS', 1000, 592);
 
     const a = document.createElement('a');
     a.download = `${ticket.ticketId}-${ticket.destination.toUpperCase()}.png`;
@@ -184,8 +189,8 @@ export default function BoardingPass() {
   };
 
   const whatsappText = isParadise
-    ? `✨ LETS GO HELL — PARADISE PRE-BOOKED!\n\n🎫 Pass: ${ticket.ticketId}\n🕌 Track: ${ticket.religionLabel} → ${ticket.destination}\n👤 Passenger: ${(ticket.passengerName || 'Traveler').toUpperCase()}\n🍽️ Route: ${(ticket.stops || []).join(' → ')}\n💳 Fare: ${ticket.fare} (${ticket.fareAction})\n\n(100% satirical afterlife tour project!)`
-    : `🔥 LETS GO HELL — UNDERWORLD PASS LOCKED!\n\n🎫 Pass: ${ticket.ticketId}\n😈 Track: ${ticket.religionLabel} → ${ticket.destination}\n👤 Passenger: ${(ticket.passengerName || 'Sinner').toUpperCase()}\n🏰 Tour: ${(ticket.stops || []).join(' → ')}\n💸 Payout: ${ticket.fare} (${ticket.fareAction})\n🚫 Rule: Departed Soul Only — Strictly Zero Family Nominees!\n\n(100% satirical comedy project!)`;
+    ? `✨ LETS GO HELL — PARADISE PASS PRE-BOOKED!\n\n🎫 Pass: ${ticket.ticketId}\n🕌 Faith: ${ticket.religionLabel} → ${ticket.destination}\n🛫 Route: ${ticket.routeCode} — ${ticket.routeName}\n👤 Passenger: ${(ticket.passengerName || 'Traveler').toUpperCase()}\n💳 Route Cost: ${ticket.fare} (${ticket.fareAction})\n🍽️ Stops: ${(ticket.stops || []).join(' → ')}\n\n(100% satirical afterlife travel agency project!)`
+    : `🔥 LETS GO HELL — UNDERWORLD PASS LOCKED!\n\n🎫 Pass: ${ticket.ticketId}\n😈 Faith: ${ticket.religionLabel} → ${ticket.destination}\n🛫 Route: ${ticket.routeCode} — ${ticket.routeName}\n👤 Passenger: ${(ticket.passengerName || 'Sinner').toUpperCase()}\n💸 Arrival Payout: ${ticket.fare} (${ticket.fareAction})\n🏰 Stops: ${(ticket.stops || []).join(' → ')}\n🚫 RECIPIENT: DEPARTED SOUL ONLY — STRICTLY NO FAMILY NOMINEE!\n\n(100% satirical comedy project!)`;
 
   const handleCopyWhatsApp = async () => {
     try {
@@ -237,10 +242,10 @@ export default function BoardingPass() {
           </button>
         </div>
 
-        {/* Religion Selector */}
+        {/* 01 // Select Faith (Muslim, Hindu, Christianity) */}
         <div className="space-y-2">
           <div className="font-mono-tech text-xs uppercase tracking-wider opacity-80">
-            01 // Select Religion
+            01 // Select Faith Track
           </div>
           <div className="grid grid-cols-3 gap-2">
             {RELIGION_TRACKS.map((r) => {
@@ -249,7 +254,7 @@ export default function BoardingPass() {
                 <button
                   key={r.id}
                   type="button"
-                  onClick={() => selectDestination(r.id, ticket.realm)}
+                  onClick={() => selectDestination(r.id, ticket.realm, ticket.routeId)}
                   className={`min-h-[44px] px-2 border font-mono-tech text-[11px] uppercase transition-colors ${
                     active
                       ? isParadise
@@ -267,37 +272,63 @@ export default function BoardingPass() {
           </div>
         </div>
 
-        {/* Isolated Route Stops Display for Chosen Mode ONLY */}
-        <div
-          className={`p-3.5 border font-mono-tech text-xs space-y-1.5 ${
-            isParadise
-              ? 'border-[#C99A3E] bg-[#F5F0E6] text-[#18140E]'
-              : 'border-[#FF4522]/45 bg-[#09090B] text-[#EDEAE2]'
-          }`}
-        >
-          <div
-            className={`text-[10px] font-bold tracking-widest uppercase ${
-              isParadise ? 'text-[#8A6118]' : 'text-[#FF4522]'
-            }`}
-          >
-            {isParadise ? 'PARADISE EN-ROUTE STOPS' : 'HELL SIGHTSEEING STOPS'} ({ticket.destination})
+        {/* 02 // ROUTE-WISE COSTING CALCULATOR */}
+        <div className="space-y-2.5">
+          <div className="font-mono-tech text-xs uppercase tracking-wider opacity-80">
+            02 // Select Route &amp; Costing Tier
           </div>
-          <ol className="space-y-1 text-[11px]">
-            {(ticket.stops || []).map((st, idx) => (
-              <li key={st}>
-                0{idx + 1}. <Rupee value={st} />
-              </li>
-            ))}
-          </ol>
+          <div className="space-y-2">
+            {activeRouteList.map((route) => {
+              const active = ticket.routeId === route.id;
+              return (
+                <button
+                  key={route.id}
+                  type="button"
+                  onClick={() => selectRouteTier(route.id)}
+                  className={`w-full p-3.5 border text-left transition-all ${
+                    active
+                      ? isParadise
+                        ? 'border-[#18140E] bg-[#18140E] text-[#F5F0E6]'
+                        : 'border-[#C8FF2E] bg-[#C8FF2E]/12 text-[#EDEAE2]'
+                      : isParadise
+                        ? 'border-[#18140E]/20 bg-[#F5F0E6] text-[#18140E]'
+                        : 'border-[var(--hairline-border)] bg-[#09090B] text-[#EDEAE2]/80'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono-tech font-bold text-xs uppercase">
+                      {route.code} — {route.name}
+                    </span>
+                    <span
+                      className={`font-mono-tech font-bold text-xs shrink-0 ${
+                        active
+                          ? isParadise
+                            ? 'text-[#C99A3E]'
+                            : 'text-[#C8FF2E]'
+                          : isParadise
+                            ? 'text-[#8A6118]'
+                            : 'text-[#FF4522]'
+                      }`}
+                    >
+                      <Rupee value={route.fare} />
+                    </span>
+                  </div>
+                  <p className="font-editorial text-[11px] opacity-75 mt-1 leading-snug">
+                    <Rupee value={route.perks} />
+                  </p>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Passenger Name */}
+        {/* 03 // Traveler Name */}
         <div className="space-y-2">
           <label
             htmlFor="passenger-name"
             className="block font-mono-tech text-xs uppercase tracking-wider opacity-80"
           >
-            02 // Traveler Name
+            03 // Traveler Name
           </label>
           <input
             id="passenger-name"
@@ -359,10 +390,10 @@ export default function BoardingPass() {
           />
         )}
 
-        {/* Wing / Suite Selection */}
+        {/* Arrival Stop / Suite */}
         <div className="space-y-2">
           <div className="font-mono-tech text-xs uppercase tracking-wider opacity-80">
-            Preferred Arrival Stop
+            Preferred Suite / Deck
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {activeWingList.map((w) => {
@@ -396,7 +427,7 @@ export default function BoardingPass() {
             <ShieldAlert className="w-5 h-5 text-[#FF4522] shrink-0 mt-0.5" />
             <p className="font-mono-tech text-[11px] leading-relaxed text-[#EDEAE2]/90">
               <Rupee
-                value={`STRICT PAYOUT RULE: Zero family nominees. -₹1,00,000 unlocks solely for the departed soul on arrival in ${ticket.destination}.`}
+                value={`RECIPIENT: DEPARTED SOUL ONLY — STRICTLY NO FAMILY NOMINEE. ${ticket.fare} unlocks upon arrival in ${ticket.destination}.`}
               />
             </p>
           </div>
@@ -435,7 +466,7 @@ export default function BoardingPass() {
               }`}
             >
               <span className="font-anybody font-black uppercase tracking-tight text-base sm:text-lg">
-                {ticket.religionLabel} // {ticket.destination.toUpperCase()} PASS
+                {ticket.religionLabel} // {ticket.destination.toUpperCase()} ({ticket.routeCode})
               </span>
               <span className="font-mono-tech font-bold text-xs tracking-widest">
                 {ticket.ticketId}
@@ -470,7 +501,7 @@ export default function BoardingPass() {
 
                 <div>
                   <div className="font-mono-tech text-[10px] tracking-[0.2em] opacity-60 uppercase">
-                    ROUTE ITINERARY
+                    {ticket.routeCode} — {ticket.routeName}
                   </div>
                   <div
                     className={`font-mono-tech text-xs font-bold mt-1 uppercase ${
@@ -487,7 +518,7 @@ export default function BoardingPass() {
                   }`}
                 >
                   <div>
-                    <div className="text-[10px] opacity-55">STOP / SUITE</div>
+                    <div className="text-[10px] opacity-55">SUITE / DECK</div>
                     <div className="font-bold mt-0.5 truncate">{ticket.preferredWing}</div>
                   </div>
                   <div>
@@ -510,12 +541,12 @@ export default function BoardingPass() {
                   {isParadise ? (
                     <>
                       <Sparkles className="w-4 h-4 shrink-0" />
-                      <span>PARI / HOOR WELCOME + SHAHI FEAST</span>
+                      <span><Rupee value={ticket.routePerks} /></span>
                     </>
                   ) : (
                     <>
                       <ShieldAlert className="w-4 h-4 shrink-0" />
-                      <span>DEPARTED SOUL ONLY — ZERO FAMILY NOMINEE</span>
+                      <span>RECIPIENT: DEPARTED SOUL ONLY — STRICTLY NO FAMILY NOMINEE</span>
                     </>
                   )}
                 </div>
@@ -529,7 +560,7 @@ export default function BoardingPass() {
               >
                 <div>
                   <div className="font-mono-tech text-[10px] tracking-[0.2em] opacity-60 uppercase">
-                    {isParadise ? 'UPFRONT FARE' : 'ARRIVAL PAYOUT'}
+                    {isParadise ? 'ROUTE COST (PAY)' : 'ARRIVAL CASHBACK'}
                   </div>
                   <div
                     className={`font-editorial font-black text-2xl sm:text-3xl mt-2 leading-none ${
@@ -562,7 +593,6 @@ export default function BoardingPass() {
           </div>
         </div>
 
-        {/* Action Buttons */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <button
             type="button"

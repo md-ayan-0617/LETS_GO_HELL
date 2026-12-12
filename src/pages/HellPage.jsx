@@ -17,6 +17,8 @@ export default function HellPage() {
   const stopsWrapperRef = useRef(null);
   const stopsTrackRef = useRef(null);
   const navigate = useNavigate();
+
+  const selectedFaith = useHellStore((s) => s.selectedFaith);
   const selectDestination = useHellStore((s) => s.selectDestination);
   const triggerTransition = useHellStore((s) => s.triggerTransition);
 
@@ -26,6 +28,19 @@ export default function HellPage() {
 
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
+      document.querySelectorAll('.gsap-curtain-img').forEach((img) => {
+        gsap.fromTo(
+          img,
+          { clipPath: 'inset(12% 0% 0% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 0.9,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: img, start: 'top 85%', once: true },
+          }
+        );
+      });
+
       mm.add('(min-width: 1024px)', () => {
         if (!stopsWrapperRef.current || !stopsTrackRef.current) return;
         const track = stopsTrackRef.current;
@@ -78,8 +93,8 @@ export default function HellPage() {
   }, []);
 
   const handleClaimHell = () => {
-    selectDestination('hindu', 'underworld');
-    triggerTransition('HELL ARRIVAL PASS // -₹1,00,000');
+    selectDestination(selectedFaith || 'muslim', 'underworld', 'h2');
+    triggerTransition('HELL PASS // -₹1,25,000 ON ARRIVAL');
     setTimeout(() => {
       navigate('/book');
       window.scrollTo(0, 0);
@@ -95,7 +110,7 @@ export default function HellPage() {
             src={SITE_IMAGES.hellKhatraMahal.src}
             alt={SITE_IMAGES.hellKhatraMahal.alt}
             onError={handleImageError('KHATRA MAHAL', 'underworld')}
-            className="w-full h-full object-cover opacity-50 film-cinestill"
+            className="w-full h-full object-cover opacity-52 film-cinestill"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/78 to-[#09090B]/45" />
           <div className="film-grain absolute inset-0 opacity-45" />
@@ -104,7 +119,7 @@ export default function HellPage() {
         <div className="lgh-container relative z-10 space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#FF4522] text-[#09090B] font-mono-tech font-bold text-xs tracking-widest uppercase">
             <ShieldAlert className="w-4 h-4" />
-            <span><Rupee value="UNDERWORLD TOUR // GET -₹1,00,000 ON ARRIVAL" /></span>
+            <span><Rupee value="UNDERWORLD TOUR // GET -₹1,00,000 TO -₹1,50,000" /></span>
           </div>
 
           <h1
@@ -114,13 +129,13 @@ export default function HellPage() {
               fontVariationSettings: '"wdth" 110, "wght" 900',
             }}
           >
-            NARK. JAHANNAM.
+            JAHANNAM. NARK.
             <br />
             <span className="text-[#FF4522]">HELL.</span>
           </h1>
 
           <p className="font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#C8FF2E] max-w-2xl">
-            SAITAN GALI · KHATRA MAHAL · SAMSAN-VIEW SUNSET · DEPARTED SOUL ONLY (ZERO NOMINEES)
+            KHATRA MAHAL CHECK-IN · SAMSAN SUNSET · KARMA ZERO-GUILT RAIL · DEPARTED-ONLY VAULT
           </p>
 
           <div className="pt-2">
@@ -130,7 +145,7 @@ export default function HellPage() {
               data-cursor="-₹1L"
               className="min-h-[56px] px-8 bg-[#C8FF2E] hover:bg-[#FF4522] text-[#09090B] font-mono-tech font-bold text-xs tracking-[0.2em] uppercase inline-flex items-center gap-3 shadow-[8px_8px_0_#FF4522] transition-colors"
             >
-              <span><Rupee value="CLAIM HELL PASS (-₹1,00,000)" /></span>
+              <span><Rupee value="CLAIM HELL PASS (-₹1L TO -₹1.5L)" /></span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
@@ -145,17 +160,17 @@ export default function HellPage() {
         <div className="lgh-container mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <div className="font-mono-tech text-xs tracking-[0.24em] text-[#FF4522] uppercase">
-              EN-ROUTE SIGHTSEEING // 4 UNDERWORLD STOPS
+              UNDERWORLD ITINERARY // 4 CREATIVE STOPS
             </div>
             <h2
               className="font-anybody font-black uppercase text-3xl sm:text-5xl text-[#EDEAE2] tracking-tight mt-2"
               style={{ fontVariationSettings: '"wdth" 110, "wght" 900' }}
             >
-              SAITAN GALI TO CASHBACK VAULT.
+              KHATRA MAHAL TO IRON VAULT.
             </h2>
           </div>
           <span className="font-mono-tech text-xs text-[#C8FF2E] uppercase">
-            <Rupee value="-₹1,00,000 HANDED ON ARRIVAL · NO NOMINEES" />
+            <Rupee value="ROUTES H1 (-₹1L) · H2 (-₹1.25L) · H3 (-₹1.5L)" />
           </span>
         </div>
 
@@ -196,7 +211,7 @@ export default function HellPage() {
                   <Rupee value={item.blurb} />
                 </p>
                 <div className="pt-2 font-mono-tech text-xs text-[#FF4522] uppercase">
-                  → {item.perk}
+                  → <Rupee value={item.perk} />
                 </div>
               </div>
             </article>
@@ -204,27 +219,27 @@ export default function HellPage() {
         </div>
       </section>
 
-      {/* DUSK TO MIDNIGHT LOUNGE DIMMER */}
-      <DayNightToggle />
-
-      {/* 3D VIP HELL-PASS TOKEN */}
+      {/* DANGEROUS 3D FORGED OBSIDIAN & STEEL HELL SLAB */}
       <HellToken3D />
 
-      {/* UNDERWORLD 3-RELIGION SELECTOR */}
+      {/* SAMSAN SUNSET TO LEVEL -666 LOUNGE DIMMER */}
+      <DayNightToggle />
+
+      {/* WIDE CENTERED FAITH SHOWCASE (MUSLIM DEFAULT, NO "ALL") */}
       <ReligionMatrix filterRealm="underworld" />
 
-      {/* HELL FINAL CTA */}
+      {/* HELL CTA */}
       <section className="bg-[#FF4522] text-[#09090B] py-16 md:py-20">
         <div className="lgh-container flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="space-y-2">
             <div className="font-mono-tech font-bold text-xs tracking-[0.22em] uppercase">
-              DEPARTED SOUL PAYOUT // NO RELATIVES
+              DEPARTED SOUL ONLY // ZERO FAMILY NOMINEES
             </div>
             <h2
               className="font-anybody font-black uppercase text-3xl sm:text-5xl tracking-tight"
               style={{ fontVariationSettings: '"wdth" 110, "wght" 900' }}
             >
-              <Rupee value="COLLECT -₹1,00,000 AT KHATRA MAHAL." />
+              <Rupee value="COLLECT UP TO -₹1,50,000 ON ARRIVAL." />
             </h2>
           </div>
 
@@ -234,7 +249,7 @@ export default function HellPage() {
             data-cursor="-₹1L"
             className="min-h-[56px] px-8 bg-[#C8FF2E] hover:bg-[#09090B] text-[#09090B] hover:text-[#C8FF2E] border-2 border-[#09090B] font-mono-tech font-bold text-xs tracking-[0.2em] uppercase inline-flex items-center gap-3 shadow-[8px_8px_0_#09090B] transition-colors"
           >
-            <span><Rupee value="CLAIM HELL PASS (-₹1,00,000)" /></span>
+            <span>CLAIM HELL PASS ↗</span>
             <ArrowUpRight className="w-4 h-4" />
           </button>
         </div>

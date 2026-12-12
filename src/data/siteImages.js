@@ -1,52 +1,70 @@
-// Centralized 8-photo 35mm photographic catalog in public/images/ with architectural SVG fallbacks
+// Real-world editorial 35mm photography catalog in public/images/ with architectural SVG fallbacks
 
 export const SITE_IMAGES = {
   paradiseLuxuryTour: {
     src: '/images/paradise-luxury-tour.jpg',
-    alt: 'Sunlit ivory marble and gold colonnade perched above soft golden-hour clouds with celestial hostesses welcoming guests',
-    caption: 'PARADISE ROUTE // MARBLE CLOUD COLONNADE',
+    alt: 'Sunlit white-marble palace courtyard and arched colonnade in natural morning light',
+    caption: 'PARADISE // SUNLIT MARBLE COLONNADE',
+    filmClass: 'film-portra',
+  },
+  paradiseHostess: {
+    src: '/images/paradise-hostess.jpg',
+    alt: 'Graceful ivory-and-gold silk hospitality reception along radiant sandstone and marble arches',
+    caption: 'PARADISE // PARI & HOOR RECEPTION',
     filmClass: 'film-portra',
   },
   paradiseRoyalFeast: {
     src: '/images/paradise-royal-feast.jpg',
-    alt: 'Direct-flash overhead spread of hammered gold banquet platters, saffron sweets, exotic fruit, and crystal goblets on crisp white linen',
-    caption: 'PARADISE FEAST // SHAHI KHANA BANQUET',
+    alt: 'Royal banquet table laden with hammered platters, saffron sweets, delicacies, and glassware',
+    caption: 'PARADISE // SHAHI GOURMET FEAST',
     filmClass: 'film-portra',
   },
-  hellSaitanGali: {
-    src: '/images/hell-saitan-gali.jpg',
-    alt: 'Atmospheric night sandstone alleyway Saitan Gali with wet cobblestones, warm tungsten lanterns, and wrought-iron balconies',
-    caption: 'STOP 01 // SAITAN GALI NIGHT ALLEY',
-    filmClass: 'film-cinestill',
+  paradiseCloudTerrace: {
+    src: '/images/paradise-cloud-terrace.jpg',
+    alt: 'Sunrise view over golden misty mountain peaks and serene high-altitude cloud valley',
+    caption: 'PARADISE // CLOUD-9 PEAK SUITE',
+    filmClass: 'film-portra',
   },
   hellKhatraMahal: {
     src: '/images/hell-khatra-mahal.jpg',
-    alt: 'Weathered gothic-stone Indian heritage palace Khatra Mahal glowing with warm crimson and amber doorway lights in light mist',
-    caption: 'STOP 02 // KHATRA MAHAL PALACE GATE',
+    alt: 'Monumental weathered Indian stone palace facade glowing warmly against night shadows',
+    caption: 'HELL STOP 01 // KHATRA MAHAL NIGHT CHECK-IN',
+    filmClass: 'film-cinestill',
+  },
+  hellSaitanGali: {
+    src: '/images/hell-saitan-gali.jpg',
+    alt: 'Narrow vintage sandstone heritage alleyway Saitan Gali illuminated at night',
+    caption: 'UNDERWORLD // SAITAN GALI ALLEY',
     filmClass: 'film-cinestill',
   },
   hellSamsanSunset: {
     src: '/images/hell-samsan-sunset.jpg',
-    alt: 'Wide-angle elevated stone terrace view overlooking misty twilight hills, ancient riverbanks, and deep amber-crimson sunset horizon',
-    caption: 'STOP 03 // SAMSAN-VIEW SUNSET TERRACE',
+    alt: 'Twilight amber-crimson river valley horizon overlooking ancient misty ghats at dusk',
+    caption: 'HELL STOP 02 // SAMSAN-VIEW SUNSET',
+    filmClass: 'film-cinestill',
+  },
+  hellExpressEscalator: {
+    src: '/images/hell-express-escalator.jpg',
+    alt: 'Moody subterranean rail tunnel and steep illuminated transit escalator',
+    caption: 'HELL STOP 03 // ZERO-GUILT EXPRESS RAIL',
     filmClass: 'film-cinestill',
   },
   hellCashbackVault: {
     src: '/images/hell-cashback-vault.jpg',
-    alt: 'Heavy steel bank vault door cracked open in a brutalist concrete chamber illuminating currency bundles and archival payout ledgers',
-    caption: 'PAYOUT DESK // -₹1,00,000 DEPARTED VAULT',
-    filmClass: 'film-cinestill',
-  },
-  dualBoardingPass: {
-    src: '/images/dual-boarding-pass.jpg',
-    alt: 'Direct-flash flat-lay of ivory-gold Paradise (+₹1L) and matte-black crimson Underworld (-₹1L) metallic boarding passes beside an antique brass key',
-    caption: 'DUAL PASSES // +₹1L VS -₹1L',
+    alt: 'Heavy industrial steel bank vault door cracked slightly open inside raw concrete chamber',
+    caption: 'HELL STOP 04 // DEPARTED-ONLY CASHBACK VAULT',
     filmClass: 'film-cinestill',
   },
   underworldLounge: {
     src: '/images/underworld-lounge.jpg',
-    alt: 'Intimate subterranean volcanic-basalt cocktail lounge with warm amber lamps, dark oxblood velvet booths, and smoked glass',
-    caption: 'LEVEL -666 // VOLCANIC BASALT LOUNGE',
+    alt: 'Intimate subterranean dark cocktail lounge bathed in warm amber table light',
+    caption: 'LEVEL -666 // OBSIDIAN LOUNGE',
+    filmClass: 'film-cinestill',
+  },
+  dualBoardingPass: {
+    src: '/images/dual-boarding-pass.jpg',
+    alt: 'Flat-lay of travel passes, brass key, and luxury transit kit',
+    caption: 'PASS DISPATCH // +₹1L VS -₹1.5L',
     filmClass: 'film-cinestill',
   },
 };
@@ -54,10 +72,10 @@ export const SITE_IMAGES = {
 export function createEditorialFallback(label = 'AFTERLIFE TRANSIT', realm = 'underworld') {
   const safeLabel = String(label).replace(/[<>&"']/g, '');
   const isParadise = realm === 'paradise';
-  const bgA = isParadise ? '#F4EFE6' : '#0A0A0C';
+  const bgA = isParadise ? '#F5F0E6' : '#09090B';
   const bgB = isParadise ? '#E6D6B8' : '#2A0F0A';
-  const stroke = isParadise ? '#D4A853' : '#FF4522';
-  const textCol = isParadise ? '#1A1610' : '#EDEAE2';
+  const stroke = isParadise ? '#C99A3E' : '#FF4522';
+  const textCol = isParadise ? '#18140E' : '#EDEAE2';
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
     <defs>
