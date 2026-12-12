@@ -121,7 +121,9 @@ export default function DayNightToggle() {
               />
               <div className="flex justify-between font-mono-tech text-[10px] tracking-widest text-[#EDEAE2]/55 uppercase">
                 <span>TWILIGHT TERRACE // CHAI</span>
-                <span>MIDNIGHT BASALT BAR // -₹1L OPEN TAB</span>
+                <span>
+                  MIDNIGHT BASALT BAR // -<span className="font-rupee">₹</span>1L OPEN TAB
+                </span>
               </div>
             </div>
 

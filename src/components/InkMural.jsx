@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Rupee from './Rupee';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,23 +41,23 @@ export default function InkMural() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#EDEAE2] text-[#111111] py-20 md:py-28 border-t border-[#111111]/15 overflow-hidden"
+      className="relative bg-[#EDEAE2] text-[#111111] py-20 md:py-24 border-t border-[#111111]/15 overflow-hidden"
     >
       <div className="lgh-container">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <div className="font-mono-tech text-xs tracking-[0.25em] text-[#FF4522] font-bold uppercase">
-              BLUEPRINT // DUAL-WAY TRANSIT MAP
+              SEPARATED ARCHITECTURE // SCROLL ROUTE MAP
             </div>
             <h2
               className="font-anybody font-black uppercase text-4xl sm:text-5xl md:text-6xl tracking-tight text-[#111111] mt-2"
               style={{ fontVariationSettings: '"wdth" 110, "wght" 900' }}
             >
-              UP TO +₹1L OR DOWN TO -₹1L.
+              <Rupee value="UP (+₹1L) VS DOWN (-₹1L)." />
             </h2>
           </div>
           <div className="font-mono-tech text-xs uppercase tracking-widest text-[#111111]/70">
-            SCROLL-DRAWN ARCHITECTURAL ROUTE MAP
+            TWO COMPLETELY SEPARATE TRANSIT TRACKS
           </div>
         </div>
 
@@ -65,9 +66,9 @@ export default function InkMural() {
             viewBox="0 0 1280 540"
             className="w-full h-auto block"
             role="img"
-            aria-label="Hand-inked architectural map showing the golden path up to Paradise on the left and the downward road past Saitan Gali, Khatra Mahal, and Samsan-View Sunset on the right"
+            aria-label="Hand-inked architectural map showing the golden ascending skyway to Paradise on the left and the descending road through Saitan Gali, Khatra Mahal, and Samsan-View Sunset on the right"
           >
-            {/* Central Horizon Divider */}
+            {/* Central Partition Line */}
             <line
               className="mural-stroke"
               x1="640"
@@ -79,9 +80,8 @@ export default function InkMural() {
               strokeDasharray="8 8"
             />
 
-            {/* LEFT HALF: GOLDEN PATH UP TO PARADISE (+₹1,00,000) */}
+            {/* LEFT: GOLDEN ASCENDING SKYWAY TO PARADISE */}
             <g>
-              {/* Upward Grand Stairway & Cloud Arch */}
               <path
                 className="mural-stroke"
                 d="M70 430 H140 V385 H210 V340 H280 V295 H350 V250 H520"
@@ -89,7 +89,6 @@ export default function InkMural() {
                 stroke="#B8862D"
                 strokeWidth="4"
               />
-              {/* Marble Colonnade Pillars */}
               <path
                 className="mural-stroke"
                 d="M295 250 V120 M345 250 V120 M450 250 V120 M500 250 V120 M275 120 H520"
@@ -104,7 +103,6 @@ export default function InkMural() {
                 stroke="#B8862D"
                 strokeWidth="3.5"
               />
-              {/* Soft Cloud Ribbons */}
               <path
                 className="mural-stroke"
                 d="M90 290 Q150 255 210 290 T330 285 M430 410 Q495 380 560 410"
@@ -112,40 +110,31 @@ export default function InkMural() {
                 stroke="#111111"
                 strokeWidth="2"
               />
-              {/* Sun Rays */}
-              <path
-                className="mural-stroke"
-                d="M150 110 L195 155 M200 85 L220 140 M105 160 L165 178"
-                fill="none"
-                stroke="#B8862D"
-                strokeWidth="2.5"
-              />
               <text
-                x="110"
-                y="90"
-                fontFamily="Space Mono, Noto Sans, sans-serif"
-                fontWeight="700"
+                x="80"
+                y="88"
+                fontFamily="Noto Sans, Plus Jakarta Sans, sans-serif"
+                fontWeight="800"
                 fontSize="16"
-                fill="#8F6516"
+                fill="#8A6118"
               >
-                ROUTE A // SWARG · JANNAT · HEAVEN
+                PARADISE // SWARG · JANNAT · HEAVEN
               </text>
               <text
-                x="395"
+                x="335"
                 y="475"
-                fontFamily="Space Mono, Noto Sans, sans-serif"
-                fontWeight="700"
+                fontFamily="Noto Sans, Plus Jakarta Sans, sans-serif"
+                fontWeight="800"
                 fontSize="15"
                 textAnchor="middle"
                 fill="#111111"
               >
-                +₹1,00,000 PAID · PARI &amp; SHAHI KHANA
+                PAY +₹1,00,000 · PARI &amp; SHAHI KHANA
               </text>
             </g>
 
-            {/* RIGHT HALF: SAITAN GALI -> KHATRA MAHAL -> SAMSAN-VIEW SUNSET -> -₹1L VAULT */}
+            {/* RIGHT: DESCENDING ROAD PAST SAITAN GALI -> KHATRA MAHAL -> SAMSAN SUNSET */}
             <g>
-              {/* Downward Road Path */}
               <path
                 className="mural-stroke"
                 d="M685 135 L840 245 L1035 335 L1215 445"
@@ -153,7 +142,6 @@ export default function InkMural() {
                 stroke="#FF4522"
                 strokeWidth="4"
               />
-              {/* Stop 1: Saitan Gali Signpost */}
               <path
                 className="mural-stroke"
                 d="M715 265 V145 M685 155 L785 150 L800 170 L785 190 L685 186 Z"
@@ -164,8 +152,8 @@ export default function InkMural() {
               <text
                 x="742"
                 y="175"
-                fontFamily="Space Mono, Noto Sans, sans-serif"
-                fontWeight="700"
+                fontFamily="Noto Sans, Plus Jakarta Sans, sans-serif"
+                fontWeight="800"
                 fontSize="11.5"
                 textAnchor="middle"
                 fill="#111111"
@@ -173,7 +161,6 @@ export default function InkMural() {
                 SAITAN GALI
               </text>
 
-              {/* Stop 2: Khatra Mahal Palace */}
               <path
                 className="mural-stroke"
                 d="M845 315 V170 H890 V135 H975 V170 H1020 V315"
@@ -191,8 +178,8 @@ export default function InkMural() {
               <text
                 x="932"
                 y="340"
-                fontFamily="Space Mono, Noto Sans, sans-serif"
-                fontWeight="700"
+                fontFamily="Noto Sans, Plus Jakarta Sans, sans-serif"
+                fontWeight="800"
                 fontSize="11.5"
                 textAnchor="middle"
                 fill="#111111"
@@ -200,7 +187,6 @@ export default function InkMural() {
                 KHATRA MAHAL
               </text>
 
-              {/* Stop 3: Samsan-View Sunset & Vault */}
               <path
                 className="mural-stroke"
                 d="M1065 250 Q1135 205 1210 250 M1075 345 H1225 V435 H1075 Z"
@@ -220,8 +206,8 @@ export default function InkMural() {
               <text
                 x="1142"
                 y="200"
-                fontFamily="Space Mono, Noto Sans, sans-serif"
-                fontWeight="700"
+                fontFamily="Noto Sans, Plus Jakarta Sans, sans-serif"
+                fontWeight="800"
                 fontSize="11"
                 textAnchor="middle"
                 fill="#FF4522"
@@ -231,23 +217,23 @@ export default function InkMural() {
               <text
                 x="965"
                 y="475"
-                fontFamily="Space Mono, Noto Sans, sans-serif"
-                fontWeight="700"
+                fontFamily="Noto Sans, Plus Jakarta Sans, sans-serif"
+                fontWeight="800"
                 fontSize="15"
                 textAnchor="middle"
                 fill="#FF4522"
               >
-                -₹1,00,000 ON ARRIVAL · ZERO NOMINEES
+                GET -₹1,00,000 ON ARRIVAL · ZERO NOMINEES
               </text>
               <text
                 x="690"
-                y="90"
-                fontFamily="Space Mono, Noto Sans, sans-serif"
-                fontWeight="700"
+                y="88"
+                fontFamily="Noto Sans, Plus Jakarta Sans, sans-serif"
+                fontWeight="800"
                 fontSize="16"
                 fill="#FF4522"
               >
-                ROUTE B // NARK · JAHANNAM · HELL
+                UNDERWORLD // NARK · JAHANNAM · HELL
               </text>
             </g>
           </svg>

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -11,7 +11,8 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 
 import HomePage from './pages/HomePage';
-import RealmsPage from './pages/RealmsPage';
+import ParadisePage from './pages/ParadisePage';
+import HellPage from './pages/HellPage';
 import BookPage from './pages/BookPage';
 import NotFoundPage from './pages/NotFoundPage';
 
@@ -62,8 +63,10 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/realms" element={<RealmsPage />} />
+        <Route path="/paradise" element={<ParadisePage />} />
+        <Route path="/hell" element={<HellPage />} />
         <Route path="/book" element={<BookPage />} />
+        <Route path="/realms" element={<Navigate to="/hell" replace />} />
         <Route path="/404" element={<NotFoundPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

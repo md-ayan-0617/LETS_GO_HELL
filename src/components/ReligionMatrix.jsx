@@ -6,39 +6,39 @@ import { ArrowUpRight, ShieldAlert, Sparkles } from 'lucide-react';
 import { RELIGION_TRACKS } from '../data/hellData';
 import { handleImageError } from '../data/siteImages';
 import { useHellStore } from '../store/useHellStore';
+import Rupee from './Rupee';
 
 gsap.registerPlugin(Flip);
 
 const FAITH_TABS = [
-  { id: 'all', label: 'ALL 3 RELIGIONS' },
+  { id: 'all', label: 'ALL 3 FAITHS' },
   { id: 'hindu', label: '01 HINDU (Swarg vs Nark)' },
   { id: 'muslim', label: '02 MUSLIM (Jannat vs Jahannam)' },
   { id: 'christianity', label: '03 CHRISTIANITY (Heaven vs Hell)' },
 ];
 
-export default function ReligionMatrix() {
+export default function ReligionMatrix({ filterRealm = 'both' }) {
   const [activeFaith, setActiveFaith] = useState('all');
-  const [routeFilter, setRouteFilter] = useState('both'); // 'both' | 'paradise' | 'underworld'
   const gridRef = useRef(null);
   const navigate = useNavigate();
 
   const selectDestination = useHellStore((s) => s.selectDestination);
   const triggerTransition = useHellStore((s) => s.triggerTransition);
 
-  const runFlipChange = (updater) => {
+  const runFlipChange = (faithId) => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !gridRef.current) {
-      updater();
+      setActiveFaith(faithId);
       return;
     }
 
     const state = Flip.getState(gridRef.current.querySelectorAll('.faith-card'));
-    updater();
+    setActiveFaith(faithId);
     requestAnimationFrame(() => {
       Flip.from(state, {
-        duration: 0.42,
+        duration: 0.4,
         ease: 'power3.out',
-        stagger: 0.03,
+        stagger: 0.04,
         scale: true,
       });
     });
@@ -51,100 +51,103 @@ export default function ReligionMatrix() {
 
   const handleBookRoute = (track, pkg) => {
     selectDestination(track.id, pkg.realm);
-    triggerTransition(`${track.name} // ${pkg.destination.toUpperCase()} (${pkg.fare})`);
+    triggerTransition(`${track.name} // ${pkg.destination.toUpperCase()}`);
     setTimeout(() => {
       navigate('/book');
       window.scrollTo(0, 0);
     }, 240);
   };
 
+  const isParadiseOnly = filterRealm === 'paradise';
+  const isHellOnly = filterRealm === 'underworld';
+
   return (
     <section
       id="religion-matrix"
-      className="relative bg-[#0A0A0C] py-20 md:py-28 border-t border-[var(--hairline-border)]"
+      className={`relative py-20 md:py-24 border-t ${
+        isParadiseOnly
+          ? 'bg-[#F5F0E6] text-[#18140E] border-[#18140E]/15'
+          : 'bg-[#09090B] text-[#EDEAE2] border-[var(--hairline-border)]'
+      }`}
     >
       <div className="lgh-container">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="font-mono-tech text-xs tracking-[0.25em] text-[#D4A853] uppercase">
-              01 // 3-RELIGION PRE-BOOKING MATRIX
+            <div
+              className={`font-mono-tech text-xs tracking-[0.25em] uppercase font-bold ${
+                isParadiseOnly ? 'text-[#8A6118]' : 'text-[#C99A3E]'
+              }`}
+            >
+              3-RELIGION BOOKING SELECTOR
             </div>
             <h2
-              className="font-anybody font-black uppercase text-4xl sm:text-5xl md:text-6xl text-[#EDEAE2] tracking-tight mt-2"
+              className="font-anybody font-black uppercase text-4xl sm:text-5xl md:text-6xl tracking-tight mt-2"
               style={{ fontVariationSettings: '"wdth" 110, "wght" 900' }}
             >
-              PICK YOUR FAITH &amp; FATE.
+              {isParadiseOnly
+                ? 'SWARG · JANNAT · HEAVEN.'
+                : isHellOnly
+                  ? 'NARK · JAHANNAM · HELL.'
+                  : 'PICK FAITH & DESTINATION.'}
             </h2>
           </div>
 
-          {/* Route Contrast Filter */}
-          <div className="flex flex-wrap gap-2">
-            {[
-              { id: 'both', label: 'ALL ROUTES' },
-              { id: 'paradise', label: 'PAY +₹1,00,000' },
-              { id: 'underworld', label: 'GET -₹1,00,000' },
-            ].map((btn) => (
-              <button
-                key={btn.id}
-                type="button"
-                onClick={() => runFlipChange(() => setRouteFilter(btn.id))}
-                data-cursor="FILTER"
-                className={`min-h-[42px] px-4 border font-mono-tech text-xs tracking-wider uppercase transition-colors ${
-                  routeFilter === btn.id
-                    ? btn.id === 'paradise'
-                      ? 'border-[#D4A853] bg-[#F4EFE6] text-[#17130E] font-bold'
-                      : btn.id === 'underworld'
-                        ? 'border-[#FF4522] bg-[#C8FF2E] text-[#0A0A0C] font-bold'
-                        : 'border-[#EDEAE2] bg-[#EDEAE2] text-[#0A0A0C] font-bold'
-                    : 'border-[var(--hairline-border)] bg-[#131316] text-[#EDEAE2]/75 hover:border-[#D4A853]'
-                }`}
-              >
-                {btn.label}
-              </button>
-            ))}
-          </div>
+          <span className="font-mono-tech text-xs opacity-65 uppercase">
+            DIRECT PRE-FILLED PASS TO /BOOK
+          </span>
         </div>
 
         {/* Religion Tabs */}
-        <div className="flex flex-wrap gap-2 mb-10 pb-6 border-b border-[var(--hairline-border)]">
-          {FAITH_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => runFlipChange(() => setActiveFaith(tab.id))}
-              data-cursor="SWITCH"
-              className={`min-h-[44px] px-4 border font-mono-tech text-xs tracking-wider uppercase transition-colors ${
-                activeFaith === tab.id
-                  ? 'border-[#FF4522] bg-[#FF4522] text-[#0A0A0C] font-bold'
-                  : 'border-[var(--hairline-border)] bg-[#131316] text-[#EDEAE2]/80 hover:border-[#FF4522]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+        <div
+          className={`flex flex-wrap gap-2 mb-10 pb-6 border-b ${
+            isParadiseOnly ? 'border-[#18140E]/15' : 'border-[var(--hairline-border)]'
+          }`}
+        >
+          {FAITH_TABS.map((tab) => {
+            const active = activeFaith === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => runFlipChange(tab.id)}
+                data-cursor="FAITH"
+                className={`min-h-[44px] px-4 border font-mono-tech text-xs tracking-wider uppercase transition-colors ${
+                  active
+                    ? isParadiseOnly
+                      ? 'border-[#18140E] bg-[#18140E] text-[#C99A3E] font-bold'
+                      : 'border-[#FF4522] bg-[#FF4522] text-[#09090B] font-bold'
+                    : isParadiseOnly
+                      ? 'border-[#18140E]/25 bg-[#EAE2D3] text-[#18140E]/80 hover:border-[#18140E]'
+                      : 'border-[var(--hairline-border)] bg-[#131316] text-[#EDEAE2]/80 hover:border-[#FF4522]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Religion Tracks Grid */}
         <div ref={gridRef} className="space-y-12">
           {visibleTracks.map((track) => (
             <div key={track.id} className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="font-mono-tech text-xs tracking-[0.22em] text-[#D4A853] uppercase">
+                <div
+                  className={`font-mono-tech text-xs tracking-[0.22em] font-bold uppercase ${
+                    isParadiseOnly ? 'text-[#8A6118]' : 'text-[#C99A3E]'
+                  }`}
+                >
                   {track.code} // {track.name} TRACK
-                </div>
-                <div className="font-mono-tech text-[11px] text-[#EDEAE2]/55 uppercase">
-                  {track.subtitle}
                 </div>
               </div>
 
               <div
                 className={`grid grid-cols-1 ${
-                  routeFilter === 'both' ? 'lg:grid-cols-2' : 'lg:grid-cols-1 max-w-2xl'
+                  filterRealm === 'both' ? 'lg:grid-cols-2' : 'lg:grid-cols-1 max-w-2xl'
                 } gap-6`}
               >
-                {/* Route A: PARADISE Card */}
-                {routeFilter !== 'underworld' && (
-                  <article className="faith-card border border-[#D4A853]/55 bg-[#F4EFE6] text-[#17130E] overflow-hidden flex flex-col justify-between">
+                {/* PARADISE CARD */}
+                {filterRealm !== 'underworld' && (
+                  <article className="faith-card border-2 border-[#C99A3E] bg-[#F5F0E6] text-[#18140E] overflow-hidden flex flex-col justify-between">
                     <div className="relative aspect-[16/9] overflow-hidden bg-[#E5DEC9]">
                       <img
                         src={track.paradise.image.src}
@@ -152,30 +155,30 @@ export default function ReligionMatrix() {
                         onError={handleImageError(track.paradise.destination, 'paradise')}
                         className="w-full h-full object-cover film-portra"
                       />
-                      <div className="absolute top-3 left-3 px-2.5 py-1 bg-[#17130E] text-[#D4A853] font-mono-tech text-[10px] font-bold tracking-widest uppercase">
+                      <div className="absolute top-3 left-3 px-2.5 py-1 bg-[#18140E] text-[#C99A3E] font-mono-tech text-[10px] font-bold tracking-widest uppercase">
                         PARADISE // {track.name}
                       </div>
-                      <div className="absolute top-3 right-3 px-2.5 py-1 bg-[#F4EFE6] border border-[#17130E] text-[#17130E] font-mono-tech text-xs font-bold">
-                        {track.paradise.fare} · {track.paradise.fareAction}
+                      <div className="absolute top-3 right-3 px-2.5 py-1 bg-[#F5F0E6] border border-[#18140E] text-[#18140E] font-mono-tech text-xs font-bold">
+                        <Rupee value={`${track.paradise.fare} · ${track.paradise.fareAction}`} />
                       </div>
                     </div>
 
                     <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
                       <div className="space-y-2">
                         <h3
-                          className="font-anybody font-black uppercase text-3xl sm:text-4xl tracking-tight text-[#17130E]"
+                          className="font-anybody font-black uppercase text-3xl sm:text-4xl tracking-tight text-[#18140E]"
                           style={{ fontVariationSettings: '"wdth" 110, "wght" 900' }}
                         >
                           {track.paradise.destination}.
                         </h3>
-                        <div className="font-mono-tech text-xs font-bold text-[#8F6516] uppercase">
+                        <div className="font-mono-tech text-xs font-bold text-[#8A6118] uppercase">
                           {track.paradise.headline}
                         </div>
-                        <ul className="space-y-1.5 pt-2 font-mono-tech text-xs text-[#17130E]/80">
+                        <ul className="space-y-1.5 pt-2 font-mono-tech text-xs text-[#18140E]/85">
                           {track.paradise.perks.map((p) => (
                             <li key={p} className="flex items-center gap-2">
-                              <Sparkles className="w-3.5 h-3.5 text-[#B47D18] shrink-0" />
-                              <span>{p}</span>
+                              <Sparkles className="w-3.5 h-3.5 text-[#C99A3E] shrink-0" />
+                              <Rupee value={p} />
                             </li>
                           ))}
                         </ul>
@@ -185,30 +188,30 @@ export default function ReligionMatrix() {
                         type="button"
                         onClick={() => handleBookRoute(track, track.paradise)}
                         data-cursor="+₹1L"
-                        className="w-full min-h-[50px] px-5 bg-[#17130E] hover:bg-[#D4A853] text-[#F4EFE6] hover:text-[#17130E] font-mono-tech font-bold text-xs tracking-widest uppercase flex items-center justify-between transition-colors"
+                        className="w-full min-h-[50px] px-5 bg-[#18140E] hover:bg-[#C99A3E] text-[#F5F0E6] hover:text-[#18140E] font-mono-tech font-bold text-xs tracking-widest uppercase flex items-center justify-between transition-colors"
                       >
-                        <span>PRE-BOOK {track.paradise.destination} ({track.paradise.fare})</span>
+                        <Rupee value={`PRE-BOOK ${track.paradise.destination} (${track.paradise.fare})`} />
                         <ArrowUpRight className="w-4 h-4" />
                       </button>
                     </div>
                   </article>
                 )}
 
-                {/* Route B: UNDERWORLD Card */}
-                {routeFilter !== 'paradise' && (
-                  <article className="faith-card border border-[#FF4522]/60 bg-[#131316] text-[#EDEAE2] overflow-hidden flex flex-col justify-between">
-                    <div className="relative aspect-[16/9] overflow-hidden bg-[#0A0A0C]">
+                {/* UNDERWORLD CARD */}
+                {filterRealm !== 'paradise' && (
+                  <article className="faith-card border-2 border-[#FF4522] bg-[#131316] text-[#EDEAE2] overflow-hidden flex flex-col justify-between">
+                    <div className="relative aspect-[16/9] overflow-hidden bg-[#09090B]">
                       <img
                         src={track.underworld.image.src}
                         alt={track.underworld.image.alt}
                         onError={handleImageError(track.underworld.destination, 'underworld')}
                         className="w-full h-full object-cover film-cinestill"
                       />
-                      <div className="absolute top-3 left-3 px-2.5 py-1 bg-[#FF4522] text-[#0A0A0C] font-mono-tech text-[10px] font-bold tracking-widest uppercase">
+                      <div className="absolute top-3 left-3 px-2.5 py-1 bg-[#FF4522] text-[#09090B] font-mono-tech text-[10px] font-bold tracking-widest uppercase">
                         UNDERWORLD // {track.name}
                       </div>
-                      <div className="absolute top-3 right-3 px-2.5 py-1 bg-[#C8FF2E] text-[#0A0A0C] font-mono-tech text-xs font-bold">
-                        {track.underworld.fare} · {track.underworld.fareAction}
+                      <div className="absolute top-3 right-3 px-2.5 py-1 bg-[#C8FF2E] text-[#09090B] font-mono-tech text-xs font-bold">
+                        <Rupee value={`${track.underworld.fare} · ${track.underworld.fareAction}`} />
                       </div>
                     </div>
 
@@ -223,11 +226,11 @@ export default function ReligionMatrix() {
                         <div className="font-mono-tech text-xs font-bold text-[#FF4522] uppercase">
                           {track.underworld.headline}
                         </div>
-                        <ul className="space-y-1.5 pt-2 font-mono-tech text-xs text-[#EDEAE2]/80">
+                        <ul className="space-y-1.5 pt-2 font-mono-tech text-xs text-[#EDEAE2]/85">
                           {track.underworld.perks.map((p) => (
                             <li key={p} className="flex items-center gap-2">
                               <ShieldAlert className="w-3.5 h-3.5 text-[#C8FF2E] shrink-0" />
-                              <span>{p}</span>
+                              <Rupee value={p} />
                             </li>
                           ))}
                         </ul>
@@ -237,9 +240,9 @@ export default function ReligionMatrix() {
                         type="button"
                         onClick={() => handleBookRoute(track, track.underworld)}
                         data-cursor="-₹1L"
-                        className="w-full min-h-[50px] px-5 bg-[#C8FF2E] hover:bg-[#FF4522] text-[#0A0A0C] font-mono-tech font-bold text-xs tracking-widest uppercase flex items-center justify-between transition-colors"
+                        className="w-full min-h-[50px] px-5 bg-[#C8FF2E] hover:bg-[#FF4522] text-[#09090B] font-mono-tech font-bold text-xs tracking-widest uppercase flex items-center justify-between transition-colors"
                       >
-                        <span>CLAIM {track.underworld.destination} ({track.underworld.fare})</span>
+                        <Rupee value={`CLAIM ${track.underworld.destination} (${track.underworld.fare})`} />
                         <ArrowUpRight className="w-4 h-4" />
                       </button>
                     </div>

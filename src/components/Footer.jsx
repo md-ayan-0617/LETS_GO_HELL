@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Rupee from './Rupee';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -54,7 +55,7 @@ export default function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="relative bg-[#0A0A0C] border-t border-[var(--hairline-border)] pt-16 pb-10 overflow-hidden"
+      className="relative bg-[#09090B] text-[#EDEAE2] border-t border-[var(--hairline-border)] pt-16 pb-10 overflow-hidden"
     >
       <div className="lgh-container">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-[var(--hairline-border)]">
@@ -66,26 +67,34 @@ export default function Footer() {
               Saitan Gali, Khatra Mahal, Samsan Ke Saamne — Sector 666
             </p>
             <p className="font-mono-tech text-xs text-[#EDEAE2]/65 uppercase">
-              Swarg / Jannat / Heaven (+₹1,00,000 Paid) · Nark / Jahannam / Hell (-₹1,00,000 Arrival Payout)
+              <Rupee value="PARADISE (+₹1,00,000 PAID) · HELL (-₹1,00,000 ARRIVAL PAYOUT)" />
             </p>
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <div className="font-mono-tech text-[11px] tracking-[0.24em] text-[#D4A853] uppercase">
-              AGENCY DIRECTORY
+            <div className="font-mono-tech text-[11px] tracking-[0.24em] text-[#C99A3E] uppercase">
+              4-PAGE DIRECTORY
             </div>
             <ul className="space-y-2.5 font-mono-tech text-xs uppercase tracking-wider">
               <li>
                 <Link to="/" className="text-[#EDEAE2]/80 hover:text-[#C8FF2E] transition-colors">
-                  → 01 / Dual Split Terminal
+                  → 01 / Home Gateway
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/realms"
-                  className="text-[#EDEAE2]/80 hover:text-[#C8FF2E] transition-colors"
+                  to="/paradise"
+                  className="text-[#F5F0E6]/85 hover:text-[#C99A3E] transition-colors"
                 >
-                  → 02 / 3 Faiths &amp; Stops Map
+                  → 02 / Paradise (Swarg / Jannat / Heaven)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/hell"
+                  className="text-[#EDEAE2]/80 hover:text-[#FF4522] transition-colors"
+                >
+                  → 03 / Hell (Nark / Jahannam / Hell)
                 </Link>
               </li>
               <li>
@@ -93,15 +102,7 @@ export default function Footer() {
                   to="/book"
                   className="text-[#EDEAE2]/80 hover:text-[#C8FF2E] transition-colors"
                 >
-                  → 03 / Boarding Pass Desk
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/404"
-                  className="text-[#EDEAE2]/50 hover:text-[#FF4522] transition-colors"
-                >
-                  → 666 / Wrong Grave Error
+                  → 04 / 2-Mode Pass Desk
                 </Link>
               </li>
             </ul>
@@ -115,9 +116,9 @@ export default function Footer() {
               {clock || '00:00:00 // SECTOR 666'}
             </div>
             <div className="font-mono-tech text-[11px] text-[#EDEAE2]/65 leading-relaxed">
-              ROUTE A: <span className="text-[#D4A853]">+₹1,00,000 ROYAL TOUR</span>
+              PARADISE: <span className="text-[#C99A3E]"><Rupee value="+₹1,00,000 ROYAL TOUR" /></span>
               <br />
-              ROUTE B: <span className="text-[#C8FF2E]">-₹1,00,000 SOUL-ONLY VAULT</span>
+              HELL: <span className="text-[#C8FF2E]"><Rupee value="-₹1,00,000 SOUL-ONLY VAULT" /></span>
             </div>
           </div>
         </div>
@@ -137,10 +138,9 @@ export default function Footer() {
 
         <div className="pt-6 border-t border-[var(--hairline-border)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-mono-tech text-[11px] text-[#EDEAE2]/55">
           <p className="max-w-3xl leading-relaxed">
-            SATIRICAL DISCLAIMER: LETS GO HELL is a 100% fictional comedy and design project built purely
-            for fun. No real afterlife pre-bookings, payments (+₹1,00,000), or arrival cashbacks (-₹1,00,000) exist.
+            <Rupee value="SATIRICAL DISCLAIMER: LETS GO HELL is a 100% fictional comedy and design project built purely for fun. No real pre-bookings, +₹1,00,000 payments, or -₹1,00,000 payouts exist." />
           </p>
-          <span className="shrink-0 text-[#D4A853] uppercase tracking-widest">
+          <span className="shrink-0 text-[#C99A3E] uppercase tracking-widest">
             © 2026 // 35MM SATIRE ARCHIVE
           </span>
         </div>

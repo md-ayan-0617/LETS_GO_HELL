@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --void-black: #0A0A0C;
+  --void-black: #09090B;
   --charcoal-surface: #131316;
-  --paradise-alabaster: #F4EFE6;
-  --paradise-gold: #D4A853;
+  --paradise-ivory: #F5F0E6;
+  --paradise-gold: #C99A3E;
+  --paradise-ink: #18140E;
   --bone-paper: #EDEAE2;
   --ink-dark: #111111;
   --inferno-ember: #FF4522;
@@ -12,8 +13,8 @@
   --toxic-lime: #C8FF2E;
   --hairline-border: rgba(237, 234, 226, 0.14);
 
-  /* Live Dusk-to-Midnight Dynamic Ambience Tokens */
-  --bg: #0A0A0C;
+  /* Live Dusk-to-Midnight Dynamic Ambience Tokens (used inside /hell) */
+  --bg: #09090B;
   --surface: #131316;
   --accent: #FF4522;
   --glow: rgba(255, 69, 34, 0.28);
@@ -38,7 +39,7 @@ body,
 #root {
   overflow-x: hidden;
   width: 100%;
-  background-color: var(--bg);
+  background-color: var(--void-black);
   color: var(--bone-paper);
   font-family: 'Plus Jakarta Sans', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -55,7 +56,13 @@ body,
   }
 }
 
-/* Always include Noto Sans & Plus Jakarta Sans fallback so ₹ (U+20B9) renders crisply without missing-glyph boxes */
+/* Explicit Rupee fallback so U+20B9 never renders as a box */
+.font-rupee {
+  font-family: 'Noto Sans', 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  font-style: normal;
+  display: inline;
+}
+
 .font-anybody {
   font-family: 'Anybody', 'Noto Sans', 'Plus Jakarta Sans', sans-serif;
 }
@@ -72,7 +79,7 @@ body,
   font-family: 'Plus Jakarta Sans', 'Noto Sans', sans-serif;
 }
 
-/* 35mm Leica / Kodak Portra 800 & Cinestill 800T Photographic Film Treatments */
+/* 35mm Leica / Kodak Portra 800 & Cinestill 800T Treatments */
 .film-grain {
   background-image: radial-gradient(rgba(237, 234, 226, 0.085) 1px, transparent 0);
   background-size: 20px 20px;
@@ -96,13 +103,6 @@ body,
   );
 }
 
-/* Editorial Outline Typography for Scroll Word-Fill */
-.word-stroke {
-  -webkit-text-stroke: 1.5px rgba(237, 234, 226, 0.28);
-  color: transparent;
-}
-
-/* Hide scrollbars inside touch carousels */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

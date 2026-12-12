@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Rupee from './Rupee';
 
 export default function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
@@ -104,7 +105,7 @@ export default function CustomCursor() {
       >
         {cursorLabel && (
           <span className="absolute left-full ml-2.5 px-1.5 py-0.5 bg-[#09090B] border border-[#C8FF2E] text-[#C8FF2E] font-mono-tech text-[10px] tracking-widest uppercase whitespace-nowrap">
-            {cursorLabel}
+            <Rupee value={cursorLabel} />
           </span>
         )}
       </div>

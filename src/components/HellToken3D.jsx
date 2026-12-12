@@ -147,7 +147,9 @@ function StaticFallbackToken() {
         <div className="w-36 h-36 rounded-full border-2 border-[#FF4522] flex flex-col items-center justify-center">
           <span className="font-mono-tech text-[10px] tracking-[0.25em] text-[#E5A93C]">SECTOR 666</span>
           <span className="font-crisis text-2xl text-[#EDEAE2] mt-1">HELL</span>
-          <span className="font-mono-tech text-xs text-[#C8FF2E] mt-1">-₹1,00,000</span>
+          <span className="font-mono-tech text-xs text-[#C8FF2E] mt-1">
+            -<span className="font-rupee">₹</span>1,00,000
+          </span>
         </div>
       </div>
     </div>
@@ -206,7 +208,7 @@ export default function HellToken3D() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 space-y-6">
             <div className="font-mono-tech text-xs tracking-[0.25em] text-[#E5A93C] uppercase">
-              CHAPTER 07 // 3D ARTIFACT SPECIMEN
+              UNDERWORLD SPECIMEN // 3D VIP TOKEN
             </div>
             <h2
               className="font-anybody font-black uppercase text-4xl sm:text-5xl text-[#EDEAE2] tracking-tight"
@@ -230,7 +232,9 @@ export default function HellToken3D() {
               </div>
               <div className="flex justify-between py-2 border-b border-[var(--hairline-border)]">
                 <span className="text-[#EDEAE2]/55">LAYER 03 // CORE</span>
-                <span className="text-[#FF4522]">EMBER CREDIT CHIP (-₹1L)</span>
+                <span className="text-[#FF4522]">
+                  EMBER CREDIT CHIP (-<span className="font-rupee">₹</span>1L)
+                </span>
               </div>
               <div className="flex justify-between pt-2">
                 <span className="text-[#EDEAE2]/55">SCROLL EXPLOSION</span>

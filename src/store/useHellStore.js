@@ -7,44 +7,10 @@ function generatePassId(realm = 'underworld') {
 }
 
 export const useHellStore = create((set) => ({
-  audioMuted: true,
-  toggleAudioMuted: () => set((state) => ({ audioMuted: !state.audioMuted })),
-
   ambienceLevel: 45,
   setAmbienceLevel: (value) => set({ ambienceLevel: Math.max(0, Math.min(100, Number(value))) }),
 
-  // Interactive hero preview focus
-  heroHoverRealm: 'balanced', // 'balanced' | 'paradise' | 'underworld'
-  setHeroHoverRealm: (heroHoverRealm) => set({ heroHoverRealm }),
-
-  lockedFate: {
-    id: 'backbencher-express',
-    label: 'Backbencher Express',
-    code: 'SIN-01',
-    perk: 'Skip moral customs + last-row Khatra Mahal lounge pass.',
-    bonus: '-₹1,00,000',
-  },
-  setLockedFate: (fate) =>
-    set((state) => {
-      const track = RELIGION_TRACKS.find((r) => r.id === state.ticket.religion) || RELIGION_TRACKS[0];
-      const pkg = track.underworld;
-      return {
-        lockedFate: fate,
-        ticket: {
-          ...state.ticket,
-          realm: pkg.realm,
-          destination: pkg.destination,
-          fare: pkg.fare,
-          fareAction: pkg.fareAction,
-          stops: pkg.stops,
-          sinPackage: fate.label,
-          preferredWing: fate.wing || 'Khatra Mahal Gate',
-          ticketId: generatePassId('underworld'),
-        },
-      };
-    }),
-
-  // Unified 2-Way x 3-Religion Pre-Booking Ticket
+  // Unified 2-Mode x 3-Religion Pre-Booking Ticket
   ticket: {
     ticketId: 'LGH-666-4209',
     religion: 'hindu',
@@ -53,11 +19,15 @@ export const useHellStore = create((set) => ({
     destination: 'Nark',
     fare: '-₹1,00,000',
     fareAction: 'GET IN NARK',
-    stops: ['Saitan Gali Alley', 'Khatra Mahal Palace', 'Samsan-View Sunset', '-₹1L Vault'],
+    stops: [
+      'Saitan Gali Night Alley',
+      'Khatra Mahal Palace Tour',
+      'Samsan-View Sunset Overlook',
+      'Departed-Only -₹1L Vault',
+    ],
     passengerName: 'CHINTU SHARMA',
     pettySin: 'Left texts on Seen',
     customSin: '',
-    sinPackage: 'Backbencher Express',
     departureDate: '2099-10-31',
     preferredWing: 'Khatra Mahal Gate',
   },
@@ -78,7 +48,7 @@ export const useHellStore = create((set) => ({
           fareAction: pkg.fareAction,
           stops: pkg.stops,
           preferredWing:
-            pkg.realm === 'paradise' ? 'Marble Cloud Suite' : 'Khatra Mahal Gate',
+            pkg.realm === 'paradise' ? 'Cloud-9 Palace Suite' : 'Khatra Mahal Gate',
         },
       };
     }),
@@ -100,8 +70,8 @@ export const useHellStore = create((set) => ({
     })),
 
   isTransitioning: false,
-  transitionStamp: 'TWO-WAY AFTERLIFE TRANSIT',
-  triggerTransition: (stamp = 'TWO-WAY AFTERLIFE TRANSIT') =>
+  transitionStamp: 'AFTERLIFE TRANSIT DISPATCH',
+  triggerTransition: (stamp = 'AFTERLIFE TRANSIT DISPATCH') =>
     set({ isTransitioning: true, transitionStamp: stamp }),
   endTransition: () => set({ isTransitioning: false }),
 }));

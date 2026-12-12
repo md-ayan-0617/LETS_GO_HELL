@@ -6,6 +6,7 @@ import { Download, Share2, Check, RefreshCw, ShieldAlert, Sparkles } from 'lucid
 import { useHellStore } from '../store/useHellStore';
 import { PETTY_SINS, RELIGION_TRACKS, WING_OPTIONS } from '../data/hellData';
 import { SITE_IMAGES, handleImageError } from '../data/siteImages';
+import Rupee from './Rupee';
 
 gsap.registerPlugin(Draggable);
 
@@ -29,7 +30,8 @@ export default function BoardingPass() {
 
   const currentTrack = RELIGION_TRACKS.find((r) => r.id === ticket.religion) || RELIGION_TRACKS[0];
   const currentPkg = isParadise ? currentTrack.paradise : currentTrack.underworld;
-  const destImage = currentPkg?.image || (isParadise ? SITE_IMAGES.paradiseLuxuryTour : SITE_IMAGES.hellKhatraMahal);
+  const destImage =
+    currentPkg?.image || (isParadise ? SITE_IMAGES.paradiseLuxuryTour : SITE_IMAGES.hellKhatraMahal);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -62,7 +64,7 @@ export default function BoardingPass() {
       spread: 80,
       origin: { y: 0.6 },
       colors: isParadise
-        ? ['#D4A853', '#F4EFE6', '#FFD98E', '#17130E']
+        ? ['#C99A3E', '#F5F0E6', '#FFD98E', '#18140E']
         : ['#FF4522', '#E5A93C', '#C8FF2E', '#EDEAE2'],
     });
   };
@@ -73,28 +75,28 @@ export default function BoardingPass() {
     canvas.height = 680;
     const ctx = canvas.getContext('2d');
 
-    ctx.fillStyle = isParadise ? '#F4EFE6' : '#0A0A0C';
+    ctx.fillStyle = isParadise ? '#F5F0E6' : '#09090B';
     ctx.fillRect(0, 0, 1400, 680);
 
-    ctx.strokeStyle = isParadise ? '#D4A853' : '#FF4522';
+    ctx.strokeStyle = isParadise ? '#C99A3E' : '#FF4522';
     ctx.lineWidth = 4;
     ctx.strokeRect(24, 24, 1352, 632);
 
-    ctx.fillStyle = isParadise ? '#17130E' : '#FF4522';
+    ctx.fillStyle = isParadise ? '#18140E' : '#FF4522';
     ctx.fillRect(24, 24, 1352, 82);
-    ctx.fillStyle = isParadise ? '#D4A853' : '#0A0A0C';
-    ctx.font = 'bold 30px "Anybody", "Noto Sans", sans-serif';
+    ctx.fillStyle = isParadise ? '#C99A3E' : '#09090B';
+    ctx.font = 'bold 30px "Noto Sans", "Plus Jakarta Sans", sans-serif';
     ctx.fillText(
       `LETS GO HELL // ${ticket.religionLabel} · ${ticket.destination.toUpperCase()} PASS`,
       56,
       74
     );
-    ctx.font = 'bold 22px "Space Mono", "Noto Sans", sans-serif';
+    ctx.font = 'bold 22px "Noto Sans", sans-serif';
     ctx.fillText(ticket.ticketId, 1140, 74);
 
     ctx.save();
     ctx.setLineDash([10, 10]);
-    ctx.strokeStyle = isParadise ? 'rgba(23, 19, 14, 0.28)' : 'rgba(237, 234, 226, 0.35)';
+    ctx.strokeStyle = isParadise ? 'rgba(24, 20, 14, 0.28)' : 'rgba(237, 234, 226, 0.35)';
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(960, 106);
@@ -102,41 +104,45 @@ export default function BoardingPass() {
     ctx.stroke();
     ctx.restore();
 
-    const fgMain = isParadise ? '#17130E' : '#EDEAE2';
-    const fgMuted = isParadise ? 'rgba(23,19,14,0.6)' : 'rgba(237,234,226,0.58)';
-    const accentCol = isParadise ? '#8F6516' : '#C8FF2E';
+    const fgMain = isParadise ? '#18140E' : '#EDEAE2';
+    const fgMuted = isParadise ? 'rgba(24,20,14,0.6)' : 'rgba(237,234,226,0.58)';
+    const accentCol = isParadise ? '#8A6118' : '#C8FF2E';
 
     ctx.fillStyle = fgMuted;
-    ctx.font = 'bold 17px "Space Mono", "Noto Sans", sans-serif';
+    ctx.font = 'bold 17px "Noto Sans", sans-serif';
     ctx.fillText('PRE-BOOKED TRAVELER', 58, 165);
     ctx.fillStyle = fgMain;
-    ctx.font = 'bold 52px "Anybody", "Noto Sans", sans-serif';
-    ctx.fillText((ticket.passengerName || 'ANONYMOUS TRAVELER').toUpperCase().slice(0, 24), 58, 222);
+    ctx.font = 'bold 52px "Noto Sans", sans-serif';
+    ctx.fillText((ticket.passengerName || 'TRAVELER').toUpperCase().slice(0, 24), 58, 222);
 
     ctx.fillStyle = fgMuted;
-    ctx.font = 'bold 17px "Space Mono", "Noto Sans", sans-serif';
-    ctx.fillText('EN-ROUTE ITINERARY', 58, 282);
+    ctx.font = 'bold 17px "Noto Sans", sans-serif';
+    ctx.fillText(
+      isParadise ? 'PARADISE EN-ROUTE STOPS' : 'UNDERWORLD EN-ROUTE STOPS',
+      58,
+      282
+    );
     ctx.fillStyle = accentCol;
-    ctx.font = 'bold 24px "Space Mono", "Noto Sans", sans-serif';
-    ctx.fillText((ticket.stops || []).join('  →  ').slice(0, 62), 58, 320);
+    ctx.font = 'bold 22px "Noto Sans", sans-serif';
+    ctx.fillText((ticket.stops || []).join('  →  ').slice(0, 64), 58, 320);
 
     ctx.fillStyle = fgMuted;
-    ctx.font = 'bold 16px "Space Mono", "Noto Sans", sans-serif';
+    ctx.font = 'bold 16px "Noto Sans", sans-serif';
     ctx.fillText('FAITH TRACK', 58, 385);
     ctx.fillText('CONFESSED SIN', 360, 385);
-    ctx.fillText('WING / ETD', 700, 385);
+    ctx.fillText('SUITE / STOP', 700, 385);
 
     ctx.fillStyle = fgMain;
-    ctx.font = 'bold 22px "Space Mono", "Noto Sans", sans-serif';
+    ctx.font = 'bold 22px "Noto Sans", sans-serif';
     ctx.fillText(`${ticket.religionLabel} (${ticket.destination.toUpperCase()})`, 58, 420);
     ctx.fillText(activeSinText.slice(0, 24), 360, 420);
-    ctx.fillText(`${ticket.preferredWing.slice(0, 16)}`, 700, 420);
+    ctx.fillText(ticket.preferredWing.slice(0, 18), 700, 420);
 
-    ctx.strokeStyle = isParadise ? '#D4A853' : '#FF4522';
+    ctx.strokeStyle = isParadise ? '#C99A3E' : '#FF4522';
     ctx.lineWidth = 3;
     ctx.strokeRect(58, 474, 860, 74);
-    ctx.fillStyle = isParadise ? '#8F6516' : '#FF4522';
-    ctx.font = 'bold 19px "Space Mono", "Noto Sans", sans-serif';
+    ctx.fillStyle = isParadise ? '#8A6118' : '#FF4522';
+    ctx.font = 'bold 19px "Noto Sans", sans-serif';
     ctx.fillText(
       isParadise
         ? 'PRE-PAID ROYAL SKY TOUR // PARI, HOOR & SHAHI KHANA INCLUDED'
@@ -146,17 +152,17 @@ export default function BoardingPass() {
     );
 
     ctx.fillStyle = fgMuted;
-    ctx.font = '15px "Space Mono", "Noto Sans", sans-serif';
+    ctx.font = '15px "Noto Sans", sans-serif';
     ctx.fillText('AGENCY: LETS GO HELL // SAITAN GALI, KHATRA MAHAL, SAMSAN KE SAAMNE', 58, 608);
 
-    // Right Ticket Stub
-    ctx.fillStyle = isParadise ? '#8F6516' : '#C8FF2E';
-    ctx.font = 'bold 19px "Space Mono", "Noto Sans", sans-serif';
-    ctx.fillText(isParadise ? 'UPFRONT ROYAL FARE' : 'ARRIVAL CASHBACK', 1000, 175);
+    // Right Ticket Stub — Noto Sans renders ₹ crisply
+    ctx.fillStyle = isParadise ? '#8A6118' : '#C8FF2E';
+    ctx.font = 'bold 19px "Noto Sans", sans-serif';
+    ctx.fillText(isParadise ? 'UPFRONT FARE' : 'ARRIVAL PAYOUT', 1000, 175);
     ctx.font = 'bold 52px "Noto Sans", "Plus Jakarta Sans", sans-serif';
     ctx.fillText(ticket.fare, 1000, 242);
     ctx.fillStyle = fgMain;
-    ctx.font = '17px "Space Mono", "Noto Sans", sans-serif';
+    ctx.font = 'bold 17px "Noto Sans", sans-serif';
     ctx.fillText(ticket.fareAction, 1000, 290);
     ctx.fillText(ticket.departureDate || '2099-10-31', 1000, 322);
 
@@ -164,7 +170,7 @@ export default function BoardingPass() {
       ctx.fillStyle = fgMain;
       ctx.fillRect(1000 + i * 9, 445, i % 3 === 0 ? 6 : 3, 95);
     }
-    ctx.font = '15px "Space Mono", "Noto Sans", sans-serif';
+    ctx.font = '15px "Noto Sans", sans-serif';
     ctx.fillText('SATIRICAL PRE-BOOKING PASS', 1000, 582);
 
     const a = document.createElement('a');
@@ -178,8 +184,8 @@ export default function BoardingPass() {
   };
 
   const whatsappText = isParadise
-    ? `✨ LETS GO HELL — PARADISE LUXURY PRE-BOOKED!\n\n🎫 Pass: ${ticket.ticketId}\n🕌 Faith Track: ${ticket.religionLabel} → ${ticket.destination}\n👤 Passenger: ${(ticket.passengerName || 'Traveler').toUpperCase()}\n🍽️ Route: ${(ticket.stops || []).join(' → ')}\n💳 Fare: ${ticket.fare} (${ticket.fareAction})\n\n(100% satirical afterlife tour project!)`
-    : `🔥 LETS GO HELL — UNDERWORLD THRILL PASS LOCKED!\n\n🎫 Pass: ${ticket.ticketId}\n😈 Faith Track: ${ticket.religionLabel} → ${ticket.destination}\n👤 Passenger: ${(ticket.passengerName || 'Sinner').toUpperCase()}\n🏰 Tour: ${(ticket.stops || []).join(' → ')}\n💸 Bonus: ${ticket.fare} (${ticket.fareAction})\n🚫 Rule: Departed Soul Only — Strictly Zero Family Nominees!\n\n(100% satirical comedy project — lock yours at LETS GO HELL!)`;
+    ? `✨ LETS GO HELL — PARADISE PRE-BOOKED!\n\n🎫 Pass: ${ticket.ticketId}\n🕌 Track: ${ticket.religionLabel} → ${ticket.destination}\n👤 Passenger: ${(ticket.passengerName || 'Traveler').toUpperCase()}\n🍽️ Route: ${(ticket.stops || []).join(' → ')}\n💳 Fare: ${ticket.fare} (${ticket.fareAction})\n\n(100% satirical afterlife tour project!)`
+    : `🔥 LETS GO HELL — UNDERWORLD PASS LOCKED!\n\n🎫 Pass: ${ticket.ticketId}\n😈 Track: ${ticket.religionLabel} → ${ticket.destination}\n👤 Passenger: ${(ticket.passengerName || 'Sinner').toUpperCase()}\n🏰 Tour: ${(ticket.stops || []).join(' → ')}\n💸 Payout: ${ticket.fare} (${ticket.fareAction})\n🚫 Rule: Departed Soul Only — Strictly Zero Family Nominees!\n\n(100% satirical comedy project!)`;
 
   const handleCopyWhatsApp = async () => {
     try {
@@ -197,28 +203,44 @@ export default function BoardingPass() {
     setTimeout(() => setCopied(false), 2600);
   };
 
+  const panelClasses = isParadise
+    ? 'border-[#18140E]/20 bg-[#EAE2D3] text-[#18140E]'
+    : 'border-[var(--hairline-border)] bg-[#131316] text-[#EDEAE2]';
+
+  const inputClasses = isParadise
+    ? 'bg-[#F5F0E6] border-[#18140E]/25 focus:border-[#18140E] text-[#18140E]'
+    : 'bg-[#09090B] border-[var(--hairline-border)] focus:border-[#C8FF2E] text-[#EDEAE2]';
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-      {/* Configuration Desk */}
-      <div className="lg:col-span-5 border border-[var(--hairline-border)] bg-[#131316] p-6 sm:p-8 space-y-5">
-        <div className="flex items-center justify-between border-b border-[var(--hairline-border)] pb-4">
-          <span className="font-mono-tech text-xs tracking-[0.2em] text-[#D4A853] uppercase">
-            PRE-BOOKING DESK // FAITH &amp; ROUTE
+      {/* Left Configuration Form */}
+      <div className={`lg:col-span-5 border p-6 sm:p-8 space-y-5 ${panelClasses}`}>
+        <div
+          className={`flex items-center justify-between border-b pb-4 ${
+            isParadise ? 'border-[#18140E]/15' : 'border-[var(--hairline-border)]'
+          }`}
+        >
+          <span
+            className={`font-mono-tech text-xs tracking-[0.2em] font-bold uppercase ${
+              isParadise ? 'text-[#8A6118]' : 'text-[#C99A3E]'
+            }`}
+          >
+            {isParadise ? 'MODE 01 // PARADISE DESK' : 'MODE 02 // HELL DESK'}
           </span>
           <button
             type="button"
             onClick={regenerateTicketId}
-            className="font-mono-tech text-[11px] text-[#EDEAE2]/70 hover:text-[#C8FF2E] flex items-center gap-1.5"
+            className="font-mono-tech text-[11px] opacity-75 hover:opacity-100 flex items-center gap-1.5"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>NEW ID</span>
           </button>
         </div>
 
-        {/* Step 1: Select Religion */}
+        {/* Religion Selector */}
         <div className="space-y-2">
-          <div className="font-mono-tech text-xs uppercase tracking-wider text-[#EDEAE2]/75">
-            01 // Religion Track
+          <div className="font-mono-tech text-xs uppercase tracking-wider opacity-80">
+            01 // Select Religion
           </div>
           <div className="grid grid-cols-3 gap-2">
             {RELIGION_TRACKS.map((r) => {
@@ -230,8 +252,12 @@ export default function BoardingPass() {
                   onClick={() => selectDestination(r.id, ticket.realm)}
                   className={`min-h-[44px] px-2 border font-mono-tech text-[11px] uppercase transition-colors ${
                     active
-                      ? 'border-[#D4A853] bg-[#D4A853] text-[#0A0A0C] font-bold'
-                      : 'border-[var(--hairline-border)] bg-[#0A0A0C] text-[#EDEAE2]/75 hover:border-[#D4A853]'
+                      ? isParadise
+                        ? 'border-[#18140E] bg-[#18140E] text-[#C99A3E] font-bold'
+                        : 'border-[#C8FF2E] bg-[#C8FF2E] text-[#09090B] font-bold'
+                      : isParadise
+                        ? 'border-[#18140E]/20 bg-[#F5F0E6] text-[#18140E]/80'
+                        : 'border-[var(--hairline-border)] bg-[#09090B] text-[#EDEAE2]/75'
                   }`}
                 >
                   {r.name}
@@ -241,55 +267,37 @@ export default function BoardingPass() {
           </div>
         </div>
 
-        {/* Step 2: Contrast Route Toggle */}
-        <div className="space-y-2">
-          <div className="font-mono-tech text-xs uppercase tracking-wider text-[#EDEAE2]/75">
-            02 // Select Route ({currentTrack.paradise.destination} vs {currentTrack.underworld.destination})
+        {/* Isolated Route Stops Display for Chosen Mode ONLY */}
+        <div
+          className={`p-3.5 border font-mono-tech text-xs space-y-1.5 ${
+            isParadise
+              ? 'border-[#C99A3E] bg-[#F5F0E6] text-[#18140E]'
+              : 'border-[#FF4522]/45 bg-[#09090B] text-[#EDEAE2]'
+          }`}
+        >
+          <div
+            className={`text-[10px] font-bold tracking-widest uppercase ${
+              isParadise ? 'text-[#8A6118]' : 'text-[#FF4522]'
+            }`}
+          >
+            {isParadise ? 'PARADISE EN-ROUTE STOPS' : 'HELL SIGHTSEEING STOPS'} ({ticket.destination})
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => selectDestination(ticket.religion, 'paradise')}
-              className={`min-h-[54px] p-3 border text-left transition-colors ${
-                isParadise
-                  ? 'border-[#D4A853] bg-[#F4EFE6] text-[#17130E]'
-                  : 'border-[var(--hairline-border)] bg-[#0A0A0C] text-[#EDEAE2]/75 hover:border-[#D4A853]'
-              }`}
-            >
-              <div className="font-mono-tech font-bold text-xs uppercase">
-                {currentTrack.paradise.destination}
-              </div>
-              <div className="font-mono-tech text-[11px] opacity-85 mt-0.5">
-                PAY +₹1,00,000
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => selectDestination(ticket.religion, 'underworld')}
-              className={`min-h-[54px] p-3 border text-left transition-colors ${
-                !isParadise
-                  ? 'border-[#C8FF2E] bg-[#C8FF2E]/14 text-[#C8FF2E]'
-                  : 'border-[var(--hairline-border)] bg-[#0A0A0C] text-[#EDEAE2]/75 hover:border-[#FF4522]'
-              }`}
-            >
-              <div className="font-mono-tech font-bold text-xs uppercase">
-                {currentTrack.underworld.destination}
-              </div>
-              <div className="font-mono-tech text-[11px] opacity-90 mt-0.5">
-                GET -₹1,00,000
-              </div>
-            </button>
-          </div>
+          <ol className="space-y-1 text-[11px]">
+            {(ticket.stops || []).map((st, idx) => (
+              <li key={st}>
+                0{idx + 1}. <Rupee value={st} />
+              </li>
+            ))}
+          </ol>
         </div>
 
         {/* Passenger Name */}
         <div className="space-y-2">
           <label
             htmlFor="passenger-name"
-            className="block font-mono-tech text-xs uppercase tracking-wider text-[#EDEAE2]/75"
+            className="block font-mono-tech text-xs uppercase tracking-wider opacity-80"
           >
-            03 // Traveler Name
+            02 // Traveler Name
           </label>
           <input
             id="passenger-name"
@@ -297,24 +305,24 @@ export default function BoardingPass() {
             value={ticket.passengerName}
             onChange={(e) => updateTicket({ passengerName: e.target.value })}
             placeholder="e.g. CHINTU SHARMA"
-            className="w-full min-h-[48px] px-4 bg-[#0A0A0C] border border-[var(--hairline-border)] focus:border-[#C8FF2E] text-[#EDEAE2] font-mono-tech text-sm outline-none"
+            className={`w-full min-h-[48px] px-4 border font-mono-tech text-sm outline-none ${inputClasses}`}
           />
         </div>
 
-        {/* Petty Sin + Date */}
+        {/* Confession & Date */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-2">
             <label
               htmlFor="petty-sin"
-              className="block font-mono-tech text-xs uppercase tracking-wider text-[#EDEAE2]/75"
+              className="block font-mono-tech text-xs uppercase tracking-wider opacity-80"
             >
-              Petty Sin Record
+              Declared Habit
             </label>
             <select
               id="petty-sin"
               value={ticket.pettySin}
               onChange={(e) => updateTicket({ pettySin: e.target.value })}
-              className="w-full min-h-[48px] px-3 bg-[#0A0A0C] border border-[var(--hairline-border)] focus:border-[#C8FF2E] text-[#EDEAE2] font-mono-tech text-xs outline-none"
+              className={`w-full min-h-[48px] px-3 border font-mono-tech text-xs outline-none ${inputClasses}`}
             >
               {PETTY_SINS.map((sin) => (
                 <option key={sin} value={sin}>
@@ -327,16 +335,16 @@ export default function BoardingPass() {
           <div className="space-y-2">
             <label
               htmlFor="departure-date"
-              className="block font-mono-tech text-xs uppercase tracking-wider text-[#EDEAE2]/75"
+              className="block font-mono-tech text-xs uppercase tracking-wider opacity-80"
             >
-              Target Departure
+              Target ETD
             </label>
             <input
               id="departure-date"
               type="date"
               value={ticket.departureDate}
               onChange={(e) => updateTicket({ departureDate: e.target.value })}
-              className="w-full min-h-[48px] px-3 bg-[#0A0A0C] border border-[var(--hairline-border)] focus:border-[#C8FF2E] text-[#EDEAE2] font-mono-tech text-xs outline-none"
+              className={`w-full min-h-[48px] px-3 border font-mono-tech text-xs outline-none ${inputClasses}`}
             />
           </div>
         </div>
@@ -346,15 +354,15 @@ export default function BoardingPass() {
             type="text"
             value={ticket.customSin}
             onChange={(e) => updateTicket({ customSin: e.target.value })}
-            placeholder="Describe your funniest petty sin"
-            className="w-full min-h-[48px] px-4 bg-[#0A0A0C] border border-[#FF4522] text-[#EDEAE2] font-mono-tech text-xs outline-none"
+            placeholder="Describe your custom habit"
+            className={`w-full min-h-[48px] px-4 border font-mono-tech text-xs outline-none ${inputClasses}`}
           />
         )}
 
-        {/* Preferred Suite / Stop */}
+        {/* Wing / Suite Selection */}
         <div className="space-y-2">
-          <div className="font-mono-tech text-xs uppercase tracking-wider text-[#EDEAE2]/75">
-            Preferred Tour Wing
+          <div className="font-mono-tech text-xs uppercase tracking-wider opacity-80">
+            Preferred Arrival Stop
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {activeWingList.map((w) => {
@@ -367,9 +375,11 @@ export default function BoardingPass() {
                   className={`min-h-[48px] p-2.5 border text-left transition-colors ${
                     active
                       ? isParadise
-                        ? 'border-[#D4A853] bg-[#F4EFE6] text-[#17130E]'
-                        : 'border-[#C8FF2E] bg-[#C8FF2E]/12 text-[#C8FF2E]'
-                      : 'border-[var(--hairline-border)] bg-[#0A0A0C] text-[#EDEAE2]/75'
+                        ? 'border-[#18140E] bg-[#18140E] text-[#C99A3E]'
+                        : 'border-[#C8FF2E] bg-[#C8FF2E]/15 text-[#C8FF2E]'
+                      : isParadise
+                        ? 'border-[#18140E]/20 bg-[#F5F0E6] text-[#18140E]/75'
+                        : 'border-[var(--hairline-border)] bg-[#09090B] text-[#EDEAE2]/75'
                   }`}
                 >
                   <div className="font-mono-tech font-bold text-[11px] uppercase leading-tight">
@@ -384,23 +394,28 @@ export default function BoardingPass() {
         {!isParadise && (
           <div className="p-4 border border-[#FF4522]/45 bg-[#FF4522]/10 flex items-start gap-3">
             <ShieldAlert className="w-5 h-5 text-[#FF4522] shrink-0 mt-0.5" />
-            <p className="font-mono-tech text-[11px] leading-relaxed text-[#EDEAE2]/85">
-              STRICT PAYOUT RULE: No family nominees or relatives. -₹1,00,000 is handed directly to
-              your departed soul upon arrival in {ticket.destination}.
+            <p className="font-mono-tech text-[11px] leading-relaxed text-[#EDEAE2]/90">
+              <Rupee
+                value={`STRICT PAYOUT RULE: Zero family nominees. -₹1,00,000 unlocks solely for the departed soul on arrival in ${ticket.destination}.`}
+              />
             </p>
           </div>
         )}
       </div>
 
-      {/* Live Draggable Ticket Preview */}
+      {/* Right Draggable Boarding Pass Preview */}
       <div className="lg:col-span-7 space-y-6">
         <div
           ref={stageRef}
-          className="relative p-3 sm:p-6 border border-dashed border-[var(--hairline-border)] bg-[#0D0D10] overflow-hidden"
+          className={`relative p-3 sm:p-6 border border-dashed overflow-hidden ${
+            isParadise
+              ? 'border-[#18140E]/30 bg-[#EAE2D3]'
+              : 'border-[var(--hairline-border)] bg-[#0D0D10]'
+          }`}
         >
-          <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.2em] text-[#EDEAE2]/55 uppercase mb-4">
-            <span>DRAG BOARDING PASS // LIVE 2-WAY PREVIEW</span>
-            <span className={isParadise ? 'text-[#D4A853]' : 'text-[#C8FF2E]'}>
+          <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.2em] opacity-65 uppercase mb-4">
+            <span>DRAG TICKET TO INSPECT // {isParadise ? 'PARADISE EDITION' : 'HELL EDITION'}</span>
+            <span className={isParadise ? 'text-[#8A6118] font-bold' : 'text-[#C8FF2E]'}>
               {ticket.ticketId}
             </span>
           </div>
@@ -410,18 +425,17 @@ export default function BoardingPass() {
             data-cursor="DRAG"
             className={`relative border-2 select-none cursor-grab active:cursor-grabbing ${
               isParadise
-                ? 'border-[#D4A853] bg-[#F4EFE6] text-[#17130E] shadow-[12px_12px_0_#D4A853]'
-                : 'border-[#FF4522] bg-[#0A0A0C] text-[#EDEAE2] shadow-[12px_12px_0_#FF4522]'
+                ? 'border-[#C99A3E] bg-[#F5F0E6] text-[#18140E] shadow-[12px_12px_0_#C99A3E]'
+                : 'border-[#FF4522] bg-[#09090B] text-[#EDEAE2] shadow-[12px_12px_0_#FF4522]'
             }`}
           >
-            {/* Header Strip */}
             <div
               className={`px-5 py-3 flex flex-wrap items-center justify-between gap-2 ${
-                isParadise ? 'bg-[#17130E] text-[#D4A853]' : 'bg-[#FF4522] text-[#0A0A0C]'
+                isParadise ? 'bg-[#18140E] text-[#C99A3E]' : 'bg-[#FF4522] text-[#09090B]'
               }`}
             >
               <span className="font-anybody font-black uppercase tracking-tight text-base sm:text-lg">
-                {ticket.religionLabel} TRACK // {ticket.destination.toUpperCase()} PASS
+                {ticket.religionLabel} // {ticket.destination.toUpperCase()} PASS
               </span>
               <span className="font-mono-tech font-bold text-xs tracking-widest">
                 {ticket.ticketId}
@@ -431,10 +445,9 @@ export default function BoardingPass() {
             <div className="grid grid-cols-1 md:grid-cols-12">
               <div
                 className={`md:col-span-8 p-5 sm:p-6 space-y-4 border-b md:border-b-0 md:border-r-2 border-dashed ${
-                  isParadise ? 'border-[#17130E]/20' : 'border-[var(--hairline-border)]'
+                  isParadise ? 'border-[#18140E]/20' : 'border-[var(--hairline-border)]'
                 }`}
               >
-                {/* Live Destination 35mm Thumbnail + Passenger */}
                 <div className="flex items-center gap-4">
                   <img
                     src={destImage.src}
@@ -457,28 +470,28 @@ export default function BoardingPass() {
 
                 <div>
                   <div className="font-mono-tech text-[10px] tracking-[0.2em] opacity-60 uppercase">
-                    EN-ROUTE SIGHTSEEING STOPS
+                    ROUTE ITINERARY
                   </div>
                   <div
                     className={`font-mono-tech text-xs font-bold mt-1 uppercase ${
-                      isParadise ? 'text-[#8F6516]' : 'text-[#C8FF2E]'
+                      isParadise ? 'text-[#8A6118]' : 'text-[#C8FF2E]'
                     }`}
                   >
-                    {(ticket.stops || []).join(' → ')}
+                    <Rupee value={(ticket.stops || []).join(' → ')} />
                   </div>
                 </div>
 
                 <div
                   className={`grid grid-cols-2 sm:grid-cols-3 gap-3 pt-3 border-t font-mono-tech text-xs ${
-                    isParadise ? 'border-[#17130E]/15' : 'border-[var(--hairline-border)]'
+                    isParadise ? 'border-[#18140E]/15' : 'border-[var(--hairline-border)]'
                   }`}
                 >
                   <div>
-                    <div className="text-[10px] opacity-55">SUITE / STOP</div>
+                    <div className="text-[10px] opacity-55">STOP / SUITE</div>
                     <div className="font-bold mt-0.5 truncate">{ticket.preferredWing}</div>
                   </div>
                   <div>
-                    <div className="text-[10px] opacity-55">SIN FILE</div>
+                    <div className="text-[10px] opacity-55">HABIT LOG</div>
                     <div className="font-bold mt-0.5 truncate">{activeSinText}</div>
                   </div>
                   <div>
@@ -490,14 +503,14 @@ export default function BoardingPass() {
                 <div
                   className={`p-3 border-2 font-mono-tech font-bold text-[11px] tracking-wider uppercase flex items-center gap-2 ${
                     isParadise
-                      ? 'border-[#D4A853] bg-[#D4A853]/18 text-[#7A5410]'
+                      ? 'border-[#C99A3E] bg-[#C99A3E]/18 text-[#7A5410]'
                       : 'border-[#FF4522] bg-[#FF4522]/10 text-[#FF4522]'
                   }`}
                 >
                   {isParadise ? (
                     <>
                       <Sparkles className="w-4 h-4 shrink-0" />
-                      <span>ROYAL PARI / HOOR WELCOME + SHAHI KHANA</span>
+                      <span>PARI / HOOR WELCOME + SHAHI FEAST</span>
                     </>
                   ) : (
                     <>
@@ -520,10 +533,10 @@ export default function BoardingPass() {
                   </div>
                   <div
                     className={`font-editorial font-black text-2xl sm:text-3xl mt-2 leading-none ${
-                      isParadise ? 'text-[#17130E]' : 'text-[#C8FF2E]'
+                      isParadise ? 'text-[#18140E]' : 'text-[#C8FF2E]'
                     }`}
                   >
-                    {ticket.fare}
+                    <Rupee value={ticket.fare} />
                   </div>
                   <div className="font-mono-tech text-[10px] opacity-75 mt-2 uppercase font-bold">
                     {ticket.fareAction}
@@ -535,7 +548,7 @@ export default function BoardingPass() {
                     {Array.from({ length: 28 }).map((_, idx) => (
                       <span
                         key={idx}
-                        className={isParadise ? 'bg-[#17130E]' : 'bg-[#EDEAE2]'}
+                        className={isParadise ? 'bg-[#18140E]' : 'bg-[#EDEAE2]'}
                         style={{ width: idx % 4 === 0 ? '4px' : idx % 2 === 0 ? '2px' : '1px' }}
                       />
                     ))}
@@ -549,13 +562,17 @@ export default function BoardingPass() {
           </div>
         </div>
 
-        {/* Export & Share */}
+        {/* Action Buttons */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <button
             type="button"
             onClick={downloadPassImage}
             data-cursor="SAVE"
-            className="min-h-[54px] px-5 bg-[#C8FF2E] hover:bg-[#FF4522] text-[#0A0A0C] font-mono-tech font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2.5 transition-colors"
+            className={`min-h-[54px] px-5 font-mono-tech font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2.5 transition-colors ${
+              isParadise
+                ? 'bg-[#18140E] hover:bg-[#C99A3E] text-[#F5F0E6] hover:text-[#18140E]'
+                : 'bg-[#C8FF2E] hover:bg-[#FF4522] text-[#09090B]'
+            }`}
           >
             {downloaded ? <Check className="w-4 h-4" /> : <Download className="w-4 h-4" />}
             <span>{downloaded ? 'PASS SAVED ✓' : '[ DOWNLOAD PASS IMAGE ]'}</span>
@@ -565,9 +582,13 @@ export default function BoardingPass() {
             type="button"
             onClick={handleCopyWhatsApp}
             data-cursor="COPY"
-            className="min-h-[54px] px-5 border border-[#EDEAE2] hover:border-[#C8FF2E] text-[#EDEAE2] hover:text-[#C8FF2E] bg-[#131316] font-mono-tech font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2.5 transition-colors"
+            className={`min-h-[54px] px-5 border font-mono-tech font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2.5 transition-colors ${
+              isParadise
+                ? 'border-[#18140E] bg-[#F5F0E6] text-[#18140E] hover:bg-[#EAE2D3]'
+                : 'border-[#EDEAE2] hover:border-[#C8FF2E] text-[#EDEAE2] hover:text-[#C8FF2E] bg-[#131316]'
+            }`}
           >
-            {copied ? <Check className="w-4 h-4 text-[#C8FF2E]" /> : <Share2 className="w-4 h-4" />}
+            {copied ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
             <span>{copied ? 'COPIED INVITE ✓' : '[ COPY WHATSAPP INVITE ]'}</span>
           </button>
         </div>
@@ -576,7 +597,11 @@ export default function BoardingPass() {
           href={`https://wa.me/?text=${encodeURIComponent(whatsappText)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 font-mono-tech text-xs text-[#D4A853] hover:text-[#C8FF2E] uppercase tracking-widest transition-colors"
+          className={`inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-widest transition-colors ${
+            isParadise
+              ? 'text-[#8A6118] hover:text-[#18140E]'
+              : 'text-[#C99A3E] hover:text-[#C8FF2E]'
+          }`}
         >
           <span>SHARE DIRECTLY ON WHATSAPP ↗</span>
         </a>
