@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --void-black: #09090B;
+  --charcoal-surface: #131316;
+  --bone-paper: #EDEAE2;
+  --ink-dark: #111111;
+  --inferno-ember: #FF4522;
+  --molten-gold: #E5A93C;
+  --toxic-lime: #C8FF2E;
+  --hairline-border: rgba(237, 234, 226, 0.14);
+
+  /* Live Dusk-to-Midnight Dynamic Ambience Tokens */
+  --bg: #09090B;
+  --surface: #131316;
+  --accent: #FF4522;
+  --glow: rgba(255, 69, 34, 0.28);
+  --ambience-tint: rgba(21, 31, 66, 0.35);
+
+  --gutter: 16px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: clamp(40px, 5vw, 80px);
+  }
+}
+
+html,
+body,
+#root {
+  overflow-x: hidden;
+  width: 100%;
+  background-color: var(--bg);
+  color: var(--bone-paper);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Custom Cursor hides default pointer only on fine pointer desktop */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role='button'],
+  body.has-custom-cursor input,
+  body.has-custom-cursor select {
+    cursor: none !important;
+  }
+}
+
+.font-anybody {
+  font-family: 'Anybody', sans-serif;
+}
+
+.font-crisis {
+  font-family: 'Climate Crisis', cursive, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'Space Mono', monospace;
+}
+
+.font-editorial {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Controlled Disorder Film Grain & Photocopy Scanlines */
+.film-grain {
+  background-image: radial-gradient(rgba(237, 234, 226, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.24) 3px,
+    rgba(0, 0, 0, 0.24) 4px
+  );
+}
+
+/* Editorial Outline Typography for Scroll Word-Fill */
+.word-stroke {
+  -webkit-text-stroke: 1.5px rgba(237, 234, 226, 0.28);
+  color: transparent;
+}
+
+/* Hide scrollbars inside touch carousels while preserving accessibility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Crisp brutalist container */
+.lgh-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
